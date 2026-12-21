@@ -22,6 +22,7 @@
    tiles at any size, and works over both mode palettes. */
 :root {
   --carbon-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%230a0b0a'/%3E%3Crect x='0' y='0' width='6' height='6' fill='%23141815'/%3E%3Crect x='6' y='6' width='6' height='6' fill='%23141815'/%3E%3Crect x='1' y='1' width='4' height='4' fill='%231d221e'/%3E%3Crect x='7' y='7' width='4' height='4' fill='%231d221e'/%3E%3C/svg%3E");
+  --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20.8'%3E%3Cg fill='none' stroke='%23383d39' stroke-opacity='0.5' stroke-width='2'%3E%3Cpath d='M9 0l9 5.2v10.4L9 20.8 0 15.6V5.2z'/%3E%3Cpath d='M27 10.4l9 5.2v10.4l-9 5.2-9-5.2V15.6z'/%3E%3C/g%3E%3C/svg%3E");
   --carbon-glow: radial-gradient(
     120% 90% at 50% 0%,
     color-mix(in oklab, var(--accent-primary) 18%, transparent) 0%,
@@ -30,15 +31,15 @@
 }
 
 [data-accent="green"] {
-  --accent-primary: #00b34a;
-  --accent-contrast: #041007;
+  --accent-primary: #29c425;
+  --accent-contrast: #08150b;
   /* Readable tint for accent text on the black footer. */
   --footer-brand: #4ecb7d;
-  --header-bg: #0a0b0a;
+  --header-bg: #101210;
   --header-fg: #ffffff;
-  --header-muted: color-mix(in oklab, #ffffff 78%, #0a0b0a);
-  --header-line: color-mix(in oklab, #ffffff 24%, transparent);
-  --header-hover: color-mix(in oklab, var(--accent-primary) 30%, transparent);
+  --header-muted: color-mix(in oklab, #c0c4c1 78%, #101210);
+  --header-line: color-mix(in oklab, #29c425 55%, transparent);
+  --header-hover: color-mix(in oklab, #29c425 24%, transparent);
   --header-logo-filter: none;
 }
 
@@ -46,11 +47,11 @@
    histórico en odd/ y ya no tienen reglas vivas que las referencien. */
 
 [data-mode="dark"] {
-  --bg-primary: #0b0d0c;
-  --bg-secondary: #131715;
-  --text-main: #f2f5f3;
-  --text-muted: #9aa39d;
-  --border-color: #262b27;
+  --bg-primary: #121212;
+  --bg-secondary: #1b1e1b;
+  --text-main: #ffffff;
+  --text-muted: #c0c4c1;
+  --border-color: #383d39;
   --accent-ink: color-mix(in oklab, var(--accent-primary) 52%, #ffffff 48%);
   --accent-soft: color-mix(in oklab, var(--accent-primary) 16%, #1b1b1b 84%);
   --surface: var(--bg-secondary);

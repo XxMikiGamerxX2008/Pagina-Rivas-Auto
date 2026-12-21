@@ -1870,3 +1870,112 @@ html[data-at-intro="true"] .whatsapp-float {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Rivas Auto — tarjeta de catálogo estilo showroom (esquema de marca)
+   Franja diagonal neón, badge de precio con aro verde, pastillas blancas de
+   especificación y contacto directo, y barra de ubicación verde.
+   ========================================================================== */
+
+/* Franja diagonal (dynamic slash) cruzando la foto: translúcida por encima
+   de la imagen, como en las piezas de marca (las fotos del stock son
+   rectangulares, no recortes con transparencia). */
+.vehicle-card__media::before {
+  content: "";
+  position: absolute;
+  top: -25%;
+  left: 2%;
+  width: 26%;
+  height: 150%;
+  background: linear-gradient(
+    180deg,
+    #29c425 0%,
+    color-mix(in oklab, #355e3b 55%, #29c425 45%) 100%
+  );
+  transform: rotate(-24deg);
+  z-index: 3;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* Badge de precio flotante (top-right): caja oscura con aro verde neón. */
+.vehicle-card__price {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  padding: 0.45rem 0.7rem;
+  background: #0c0e0c;
+  border: 1px solid #29c425;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Marca en verde neón, modelo en blanco (bicolorimetría del isologotipo). */
+.vehicle-card__brand {
+  color: var(--accent-primary);
+}
+
+/* Mini-datos como pastilla blanca de especificaciones. */
+.vehicle-card .mini-specs {
+  background: #ffffff;
+  color: #111111;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  width: fit-content;
+  margin-block: 0.55rem;
+}
+
+.vehicle-card .mini-specs li {
+  color: inherit;
+}
+
+/* Pastilla de contacto directo: fondo blanco, icono en círculo verde. */
+.vehicle-card__contact {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #ffffff;
+  color: #111111;
+  border-radius: 999px;
+  padding: 0.38rem 0.8rem 0.38rem 0.45rem;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.vehicle-card__contact::before {
+  content: "";
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+  border-radius: 50%;
+  background-color: #29c425;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01z'/%3E%3C/svg%3E") center / 62% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01z'/%3E%3C/svg%3E") center / 62% no-repeat;
+}
+
+/* Barra de ubicación: franja verde sólida a todo el ancho. */
+.vehicle-card__place {
+  display: block;
+  background: #29c425;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.6rem;
+  margin-top: auto;
+}
+
+/* La pastilla de contacto y la barra respiran dentro de la columna. */
+.vehicle-card__link {
+  gap: 0.2rem;
+}

@@ -97,15 +97,33 @@ function createVehicleCard(doc, vehicle) {
     media.append(createBikeArt(doc));
   }
 
-  // La ficha de la tarjeta no lleva precio ni "Consultar precio" (S28): el
-  // stock es interno y la consulta de precio vive solo en la ficha técnica
-  // (`vehicle-page.js`, `detail__price`).
+  // Badge de precio flotante (maqueta Rivas Auto): caja oscura con aro verde
+  // solo cuando la unidad tiene precio; sin precio no hay placeholder.
+  if (Number.isFinite(vehicle.price)) {
+    const price = doc.createElement("span");
+    price.className = "vehicle-card__price";
+    price.textContent = formatCardPrice(vehicle.price);
+    media.append(price);
+  }
+
   const body = doc.createElement("div");
   body.className = "vehicle-card__body";
 
+  // Bicolorimetría del isologotipo aplicada al título: marca en verde neón,
+  // modelo en blanco. Sin marca conocida queda todo en blanco.
   const title = doc.createElement("h3");
   title.className = "vehicle-card__name";
-  title.textContent = vehicle.name;
+  const brandText = typeof vehicle.brand === "string" ? vehicle.brand.trim() : "";
+  if (brandText && vehicle.name.startsWith(brandText)) {
+    const brand = doc.createElement("span");
+    brand.className = "vehicle-card__brand";
+    brand.textContent = brandText;
+    const model = doc.createElement("span");
+    model.textContent = vehicle.name.slice(brandText.length);
+    title.append(brand, model);
+  } else {
+    title.textContent = vehicle.name;
+  }
 
   const miniSpecs = doc.createElement("ul");
   miniSpecs.className = "mini-specs";
@@ -122,9 +140,27 @@ function createVehicleCard(doc, vehicle) {
   cta.textContent = "Ver Ficha Técnica";
 
   body.append(title, miniSpecs, cta);
-  link.append(media, body);
+
+  // Pastilla de contacto directo + barra de ubicación (esquema de marca):
+  // decorativos dentro del único enlace; el WhatsApp real vive en el float.
+  const contact = doc.createElement("span");
+  contact.className = "vehicle-card__contact";
+  contact.textContent = "3446-505101 · 3446-349774";
+
+  const place = doc.createElement("span");
+  place.className = "vehicle-card__place";
+  place.textContent = "Primera Junta 1022 · Gualeguaychú · Entre Ríos";
+
+  link.append(media, body, contact, place);
   card.append(link);
   return card;
+}
+
+/** Precio de tarjeta en formato argentino: $12.900.000. */
+export function formatCardPrice(value) {
+  const amount = Number(value);
+  if (!Number.isFinite(amount)) return "";
+  return `$${new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 }).format(amount)}`;
 }
 
 /**

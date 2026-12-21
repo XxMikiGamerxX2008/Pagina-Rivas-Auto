@@ -176,12 +176,9 @@ button {
 
 .site-nav__logo {
   display: block;
-  width: 82px;
-  height: 28px;
-  background-image: var(--logo-metal);
-  background-color: transparent;
-  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  width: 34px;
+  height: 34px;
+  background: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
 }
 
 /* Sobre la bienvenida la marca espera invisible en el medio de la barra (el
@@ -905,12 +902,9 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 .footer-logo {
   position: relative;
   display: block;
-  width: clamp(180px, 19vw, 260px);
-  aspect-ratio: 300 / 97;
-  background-image: var(--logo-metal-invert);
-  background-color: transparent;
-  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  width: clamp(140px, 15vw, 190px);
+  aspect-ratio: 1 / 1;
+  background: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
   overflow: hidden;
 }
 
@@ -1431,4 +1425,13 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
   .catalog__more {
     padding-inline: 0.9rem 3.6rem;
   }
+}
+
+/* Rivas Auto: panal hexagonal de la marca sobre la barra y superficies oscuras. */
+.site-nav {
+  background-image: var(--hex-pattern);
+}
+
+html[data-at-intro="false"] .site-nav {
+  background-image: var(--hex-pattern);
 }

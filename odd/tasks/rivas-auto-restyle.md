@@ -6,6 +6,19 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
 
 ## Specs
 
+- **S7 (ronda 2, Prompt Maestro).** Rediseño fiel a las fuentes visuales
+  `Rivas autos esquema.png`, `rivasauto.jpg` y `Rivas autos fotos de autos.png`
+  (verificadas directamente en `Imagenes/`): paleta verde neón `#29C425`,
+  oliva `#355E3B`, negro `#121212`, antracita `#383D39` y plata `#C0C4C1`;
+  badge circular de logo con micro-malla hexagonal y aro verde; `RIVAS` en
+  verde + `AUTO` en blanco, tipografía itálica bold; franja diagonal neón en
+  las tarjetas; badge de precio con aro verde; pastillas blancas de
+  especificaciones y contacto; barra de ubicación verde a todo el ancho; panal
+  hexagonal en la barra de navegación.
+- **S8 (ronda 2).** El badge de precio en tarjeta reemplaza la decisión de
+  Eskina de ocultar el precio (S28 de `concesionaria-premium.md`): se muestra
+  solo cuando la unidad tiene precio; sin precio no hay placeholder.
+
 - **S1.** «quiero cambiar la estetica de la pagina para que se adapte a esta
   concesionaria. Es para Rivas Auto, el instagram es "rivas_auto" en instagram»
   — la marca del sitio pasa a ser **RIVAS AUTO** (nombre, logo, meta, OG).
@@ -56,3 +69,8 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
 - L3. Datos verificados: Rivas Auto, Primera Junta 1022, Gualeguaychú;
   teléfonos del IG bio 3446 349774 / 3446 505101; multimarca, usados, 0KM y
   consignaciones.
+- L4 (ronda 2). El usuario trajo el «Prompt Maestro de Rediseño Agéntico» con
+  el análisis de las tres fuentes visuales; se validó el análisis mirando las
+  imágenes directamente y se implementó como segunda ronda de specs (S7, S8).
+  Las fotos del catálogo son rectangulares (no recortes), así que la franja
+  diagonal neón se aplica translúcida por encima de la foto.

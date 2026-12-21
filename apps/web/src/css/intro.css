@@ -48,12 +48,9 @@ html.no-intro #site-intro {
   position: relative;
   display: block;
   /* 2× mask (796 px) shown at 400 px max: always downscaled, never soft. */
-  width: min(38vw, 400px);
-  aspect-ratio: 398 / 135;
-  background-image: var(--logo-metal);
-  background-color: transparent;
-  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  width: min(36vw, 300px);
+  aspect-ratio: 1 / 1;
+  background: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
 }
 
 .intro__hero-logo::after {
@@ -145,12 +142,9 @@ html.no-intro #site-intro {
 
 .load-veil__logo {
   position: relative;
-  width: min(38vw, 320px);
-  aspect-ratio: 398 / 135;
-  background-image: var(--logo-metal);
-  background-color: transparent;
-  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  width: min(36vw, 240px);
+  aspect-ratio: 1 / 1;
+  background: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
 }
 
 /* Destello del logo mientras carga: mismo barrido que el logo de la

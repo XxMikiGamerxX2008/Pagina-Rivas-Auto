@@ -187,10 +187,9 @@ describe("vehicle card as a whole link (S20)", () => {
   });
 });
 
-describe("card body without a price line (S28)", () => {
-  // La consulta de precio vive solo en la ficha técnica: la tarjeta muestra
-  // nombre, mini-datos y CTA.
-  it("drops the price element from every card", () => {
+describe("price badge on the card (maqueta Rivas)", () => {
+  // Sin precio no hay placeholder: la tarjeta queda limpia.
+  it("drops the price element from unpriced cards", () => {
     const { cards } = renderCards();
 
     expect(cards).toHaveLength(2);
@@ -199,17 +198,39 @@ describe("card body without a price line (S28)", () => {
     }
   });
 
-  it("renders neither the placeholder nor a figure when the stock carries a price", () => {
+  it("shows a neon price badge only when the stock carries a price", () => {
     const priced = { ...STOCK[1], price: 42900000 };
     const { cards } = renderCards({ stock: [priced] });
     const [card] = cards;
     const [link] = byTag(card, "A");
+    const [price] = byClass(card, "vehicle-card__price");
 
-    expect(byClass(card, "vehicle-card__price")).toEqual([]);
+    expect(price).toBeDefined();
+    expect(price.textContent).toBe("$42.900.000");
     expect(link.textContent).not.toContain("Consultar precio");
     expect(link.textContent).not.toContain("IVA incluido");
-    expect(link.textContent).not.toContain("42.900.000");
-    expect(link.textContent).not.toContain("$");
+  });
+
+  it("shows the brand in green and the model after it", () => {
+    const withBrand = { ...STOCK[0], brand: "Ford", name: "Ford Territory" };
+    const { cards } = renderCards({ stock: [withBrand] });
+    const [card] = cards;
+    const [name] = byClass(card, "vehicle-card__name");
+    const [brand] = byClass(card, "vehicle-card__brand");
+
+    expect(name.textContent).toBe("Ford Territory");
+    expect(brand.textContent).toBe("Ford");
+  });
+
+  it("adds the contact pill and the green location bar", () => {
+    const { cards } = renderCards();
+    for (const card of cards) {
+      const [contact] = byClass(card, "vehicle-card__contact");
+      const [place] = byClass(card, "vehicle-card__place");
+      expect(contact.textContent).toContain("3446-505101");
+      expect(contact.textContent).toContain("3446-349774");
+      expect(place.textContent).toContain("Primera Junta 1022");
+    }
   });
 
   it("keeps the card body to name, specs and the CTA", () => {
