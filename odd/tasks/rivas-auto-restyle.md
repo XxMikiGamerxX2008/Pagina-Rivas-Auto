@@ -107,3 +107,11 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   con variante 800w), como fondo exclusivo con overlay oscuro (0.55) para el
   contraste del texto; encuadre al 30% para dejar visible el cartel; OG image
   apunta a la foto real.
+- L11 (ronda 8). «la imagen también debe abarcar el texto del logo "RIVAS
+  AUTO" y las letras pequeñas. El primer vistazo que debe tener el usuario es
+  el de la imagen con el texto y nada más (si incluyendo el nav y el texto)»:
+  la bienvenida pasa a 100svh con la foto detrás del logo y la tagline
+  (overlay 0.62), grupo centrado dentro de la primera pantalla; el nav fijo
+  flota encima y oculta su marca mientras el intro está en pantalla. Además
+  se repararon los selectores muertos `.intro__hero-logo` en `main.js`
+  (IntersectionObserver) y `intro.js` (GSAP), roto desde la ronda 4.

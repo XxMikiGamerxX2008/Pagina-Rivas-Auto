@@ -361,7 +361,7 @@ function boot() {
   // deslizándose al costado izquierdo y el float aparece. La posición y la
   // visibilidad son CSS puro (layout.css): acá solo se publica el estado
   // (regla 7).
-  const introLogo = doc.querySelector(".intro__hero-logo");
+  const introLogo = doc.querySelector(".brand-logo--intro");
   if (introLogo && "IntersectionObserver" in win) {
     const chromeObserver = new win.IntersectionObserver(
       ([entry]) => {

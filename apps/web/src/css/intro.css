@@ -10,7 +10,14 @@
   position: relative;
   z-index: 1;
   display: grid;
-  background: var(--bg-primary);
+  /* Primer vistazo: la foto nocturna del salón detrás del logo y la tagline,
+     con un velo oscuro para el contraste. El nav fijo flota encima. */
+  background-image:
+    linear-gradient(rgba(18, 18, 18, 0.62), rgba(18, 18, 18, 0.62)),
+    url("/img/rivasautos.webp");
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
   color: var(--text-main);
   overflow: hidden;
 }
@@ -26,18 +33,20 @@ html.no-intro #site-intro {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-rows: 1fr auto;
-  align-items: center;
+  /* Logo + tagline centrados como grupo dentro de la primera pantalla:
+     el primer vistazo es la foto del salón con la marca y las letras chicas,
+     nada más. */
+  align-content: center;
+  justify-items: center;
+  text-align: center;
   gap: clamp(0.85rem, 3vh, 1.75rem);
-  /* Short enough that the showroom photo is already on the first screen. */
-  min-height: min(38svh, 340px);
-  padding: clamp(1.25rem, 3.5vh, 2.25rem) clamp(1rem, 4vw, 3rem) clamp(1.25rem, 3.5vh, 2rem);
+  min-height: 100svh;
+  padding: calc(var(--header-h) + clamp(1rem, 3vh, 2rem)) clamp(1rem, 4vw, 3rem) clamp(1.25rem, 3.5vh, 2rem);
 }
 
 /* --- Mark ---------------------------------------------------------------- */
 
 .intro__hero {
-  grid-row: 1;
   display: grid;
   place-items: center;
   min-height: 0;
@@ -66,7 +75,6 @@ html.no-intro #site-intro {
 
 @media (max-width: 900px) {
   .intro__stage {
-    min-height: min(34svh, 300px);
     gap: clamp(0.75rem, 2.5vh, 1.25rem);
   }
 
@@ -76,10 +84,6 @@ html.no-intro #site-intro {
 }
 
 @media (max-width: 600px) {
-  .intro__stage {
-    min-height: min(30svh, 260px);
-  }
-
   .intro__tagline {
     font-size: 0.62rem;
     letter-spacing: 0.16em;

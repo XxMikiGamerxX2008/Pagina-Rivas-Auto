@@ -43,7 +43,7 @@ export function initIntro({ doc = document, win = window } = {}) {
     const timeline = gsap.timeline({ defaults: { ease: "power3.out" }, paused: true });
 
     timeline
-      .fromTo(".intro__hero-logo", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.7 }, 0)
+      .fromTo(".brand-logo--intro", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.7 }, 0)
       .fromTo(".intro__tagline", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, 0.45);
 
     const cancel = whenVeilCleared({ doc, run: () => timeline.play() });
