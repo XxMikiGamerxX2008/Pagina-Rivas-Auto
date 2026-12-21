@@ -247,63 +247,73 @@ button {
 }
 
 @media (max-width: 700px) {
+  /* Nav 2x en celular: dos filas — marca arriba, secciones abajo — con todo
+     el contenido al doble de escala, objetivos táctiles grandes y sin
+     desborde lateral (la fila de links puede envolver en pantallas muy
+     angostas). */
+  :root {
+    --header-h: 6.75rem;
+  }
+
   .site-nav {
-    justify-content: flex-start;
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.8rem 1rem;
   }
 
-  /* En pantallas angostas el estado oculto sobre la bienvenida es el mismo que
-     en el resto de los anchos (lo fija la base) y la fila de secciones
-     conserva su relleno izquierdo, así el grupo de botones no salta cuando la
-     marca aparece. */
+  .site-nav__brand {
+    position: static;
+    transform: none;
+    align-self: flex-start;
+    padding: 0.15rem 0.2rem;
+  }
 
-  /* S23: el botón de modo es absoluto, así que la fila se centraba sobre su
-     lugar y la cola "Ubicación" quedaba debajo del ícono. La fila ocupa el
-     ancho que queda, reserva la huella del botón y se centra dentro. */
+  .site-nav .brand-logo--nav {
+    font-size: 1.5rem;
+  }
+
+  .site-nav .brand-logo__line {
+    height: 3px;
+  }
+
   .top-nav {
-    flex: 1 1 auto;
-    padding-right: calc(44px + 0.5rem);
-  }
-
-  /* S23: los enlaces crecen a 44 px de alto (objetivo táctil) sin subir la
-     barra, y el ancho se reparte con menos relleno y tracking. Sin `gap`: el
-     propio relleno de cada enlace separa las etiquetas, y la fila entra
-     entera en los 375 px de un celular. */
-  .top-nav a {
-    min-height: 44px;
-    padding-inline: 0.2rem;
-    font-size: clamp(0.52rem, 2.6vw, 0.62rem);
-    letter-spacing: 0.01em;
+    flex: none;
+    padding-right: 0;
+    justify-content: center;
   }
 
   .top-nav__list {
-    --nav-gap: 0;
+    --nav-gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.1rem;
+  }
+
+  .top-nav a {
+    min-height: 48px;
+    padding-inline: 0.55rem;
+    font-size: clamp(0.95rem, 3.4vw, 1.1rem);
+    letter-spacing: 0.06em;
   }
 }
 
 /* En el celular más angosto la marca y la fila de secciones siguen achicando
    el relleno: el ancho útil es 320 px y no hay lugar para sobras. */
 @media (max-width: 420px) {
+  /* Mismo esquema 2x, apenas más ajustado para 320 px de ancho útil. */
   .site-nav {
-    padding-left: 0.4rem;
-    padding-right: 0.25rem;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
   }
 
   .site-nav .brand-logo--nav {
-    font-size: 0.72rem;
+    font-size: 1.3rem;
   }
 
-  /* Sobre la bienvenida la marca espera oculta en el medio de la barra, así que
-     también acá entra deslizándose hasta este costado izquierdo. */
-  .site-nav__brand {
-    left: 0.4rem;
-    padding-inline: 0.1rem;
-  }
-
-  .top-nav {
-    padding-left: calc(46px + 0.4rem);
-    padding-right: calc(44px + 0.4rem);
+  .top-nav a {
+    padding-inline: 0.4rem;
   }
 }
 

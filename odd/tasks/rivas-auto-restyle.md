@@ -142,3 +142,9 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   `--logo-rivas-from`): blancos en oscuro, negros en claro, y **re-forzados a
   blanco dentro del footer** porque el footer es ancla negra en ambos temas
   (el override claro anterior los volvía negros sobre el footer negro).
+- L16 (ronda 13, nav 2x en mobile). Navbar al doble en celulares (≤700px):
+  dos filas — marca arriba con logo 1.5rem y líneas de 3px, links abajo a
+  clamp(0.95rem, 3.4vw, 1.1rem) con objetivos táctiles de 48px, fila con wrap
+  de seguridad para 320px, `--header-h` 6.75rem para el despeje del intro.
+  Verificación de píxeles delegada al usuario (Firefox responsive mode),
+  porque el navegador del app no ofrece viewport angosto.
