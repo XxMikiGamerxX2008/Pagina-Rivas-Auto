@@ -1977,7 +1977,8 @@ html[data-at-intro="true"] .whatsapp-float {
 }
 
 .brand-logo__rivas {
-  background: linear-gradient(180deg, #1e4620 0%, #29c425 100%);
+  /* Blanco arriba → verde neón abajo (ajuste cromático final). */
+  background: linear-gradient(180deg, #ffffff 0%, #29c425 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
