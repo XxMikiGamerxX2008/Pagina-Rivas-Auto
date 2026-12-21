@@ -1,0 +1,28 @@
+{
+  "name": "eskina-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Repositorio de Eskina: sitio público (apps/web) y panel de administración (apps/admin). Solo orquesta comandos; cada app tiene su propio package.json y su npm install.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:admin": "npm --prefix apps/admin run dev",
+    "preview:web": "npm --prefix apps/web run preview",
+    "preview:admin": "npm --prefix apps/admin run preview",
+    "build:web": "npm --prefix apps/web run build",
+    "build:admin": "npm --prefix apps/admin run build",
+    "lint:web": "npm --prefix apps/web run lint",
+    "lint:admin": "npm --prefix apps/admin run lint",
+    "test:web": "npm --prefix apps/web test",
+    "test:admin": "npm --prefix apps/admin test",
+    "test:e2e:web": "npm --prefix apps/web run test:e2e",
+    "images": "npm --prefix apps/web run images",
+    "typecheck:admin": "npm --prefix apps/admin run typecheck",
+    "verify:web": "npm --prefix apps/web run verify",
+    "verify:admin": "npm --prefix apps/admin run typecheck && npm --prefix apps/admin run lint && npm --prefix apps/admin test && npm --prefix apps/admin run build",
+    "verify": "npm run verify:web && npm run verify:admin"
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "volkswagen-amarok",
+    "title": "File:Volkswagen Amarok Mk2 Auto Zuerich 2023 1X7A1337.jpg",
+    "license": "CC BY-SA 4.0",
+    "match": "exterior",
+    "artist": "Alexander-93",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok_Mk2_Auto_Zuerich_2023_1X7A1337.jpg"
+  },
+  {
+    "slug": "fiat-strada",
+    "title": "File:Fiat Strada 2020 Volcano in Montevideo (front).jpg",
+    "license": "CC BY-SA 4.0",
+    "match": "exterior",
+    "artist": "NaBUru38",
+    "source": "https://commons.wikimedia.org/wiki/File:Fiat_Strada_2020_Volcano_in_Montevideo_(front).jpg"
+  },
+  {
+    "slug": "nissan-frontier",
+    "title": "File:2023 Nissan Frontier 2.3 Pro 4X (Argentina).jpg",
+    "license": "CC BY 4.0",
+    "match": "exterior",
+    "artist": "Just a Man",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_Nissan_Frontier_2.3_Pro_4X_(Argentina).jpg"
+  },
+  {
+    "slug": "toyota-etios",
+    "title": "File:Toyota Etios top left front.jpg",
+    "license": "CC BY 2.0",
+    "match": "exterior",
+    "artist": "Lingeswaran Marimuthukumar from Chennai, India;cropped and digitally edited by uploader Mr.choppers",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_Etios_top_left_front.jpg"
+  },
+  {
+    "slug": "ford-focus",
+    "title": "File:2012 Ford Focus SE hatch front -- 04-19-2011.jpg",
+    "license": "Public domain",
+    "match": "exterior",
+    "artist": "IFCAR",
+    "source": "https://commons.wikimedia.org/wiki/File:2012_Ford_Focus_SE_hatch_front_--_04-19-2011.jpg"
+  },
+  {
+    "slug": "redes-reel-noviembre",
+    "title": "Entrada de Eskina (25 de Mayo 1370) — reel de Instagram, noviembre 2025",
+    "license": "Fotos propias de Eskina Autos",
+    "match": "redes",
+    "artist": "Eskina Autos (@eskinaautos)",
+    "source": "https://www.instagram.com/eskinaautos/reel/DRFD1IJkSfA/"
+  },
+  {
+    "slug": "redes-reel-junio",
+    "title": "Fachada de la nueva sucursal Chevrolet — reel de Instagram, junio 2026",
+    "license": "Fotos propias de Eskina Autos",
+    "match": "redes",
+    "artist": "Eskina Autos (@eskinaautos)",
+    "source": "https://www.instagram.com/eskinaautos/reel/DaDQ15XRWiZ/"
+  },
+  {
+    "slug": "redes-fb-focus-salon",
+    "title": "Salón de exposición con el logo de Eskina (Ford Focus en primer plano) — Facebook ESKINAAUTOS, diciembre 2026",
+    "license": "Fotos propias de Eskina Autos",
+    "match": "redes",
+    "artist": "Eskina Autos (Facebook ESKINAAUTOS)",
+    "source": "https://www.facebook.com/ESKINAAUTOS/"
+  },
+  {
+    "slug": "redes-fb-focus-trasera",
+    "title": "Vista trasera de una unidad en el salón — Facebook ESKINAAUTOS, diciembre 2026",
+    "license": "Fotos propias de Eskina Autos",
+    "match": "redes",
+    "artist": "Eskina Autos (Facebook ESKINAAUTOS)",
+    "source": "https://www.facebook.com/ESKINAAUTOS/"
+  }
+]

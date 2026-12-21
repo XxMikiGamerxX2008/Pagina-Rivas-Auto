@@ -1,0 +1,1872 @@
+/* ==========================================================================
+   Shared logo shine — one sweep every 15 s, on the welcome mark and the footer.
+   ========================================================================== */
+
+@keyframes logo-shine-loop {
+  0% {
+    transform: translateX(-135%);
+    opacity: 0;
+  }
+  1.5% {
+    opacity: 1;
+  }
+  8% {
+    transform: translateX(135%);
+    opacity: 1;
+  }
+  9.5% {
+    transform: translateX(135%);
+    opacity: 0;
+  }
+  9.6% {
+    transform: translateX(-135%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-135%);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Components — flat surfaces, square edges, accent only where it matters
+   ========================================================================== */
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--text-main);
+  --btn-bd: var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--btn-bd);
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), transform 120ms ease;
+}
+
+/* Hover: el contorno toma el acento y la etiqueta se tiñe, sin perder nunca
+   el relleno del texto. El viejo `color: transparent` + `-webkit-text-stroke`
+   dejaba el rótulo hueco (ilegible en tamaños chicos) y sin soporte del trazo
+   no se veía nada (S21). */
+.btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-ink);
+}
+
+.btn--primary {
+  --btn-fg: var(--accent-contrast);
+  --btn-bd: transparent;
+  --btn-bg: var(--accent-primary);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+/* El primario se mantiene como bloque lleno: el hover oscurece ese mismo
+   relleno, así la etiqueta se lee sobre cualquier foto de fondo. */
+.btn--primary:hover {
+  --btn-bg: var(--accent-hover);
+  background: var(--btn-bg);
+  border-color: transparent;
+  color: var(--accent-contrast);
+}
+
+.btn--ghost {
+  background: transparent;
+}
+
+.btn--quiet {
+  --btn-bd: transparent;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.btn__icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* Foco visible en todo botón del sitio: el anillo del tema, con un separador
+   del color de la superficie para leerse igual en claro y en oscuro (S21).
+   Las flechas de los carruseles y los CTA del catálogo ya lo traen. */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* Presionado: velo de tinta sobre el relleno propio del botón. Antes cambiaba
+   a `--surface-2`, que en modo oscuro es más claro que el fondo y destellaba
+   con un flash gris (S21). */
+.btn:active {
+  background: color-mix(in oklab, var(--btn-bg) 84%, var(--text-main) 16%);
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+
+  .vehicle-card__media::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .vehicle-card__image {
+    opacity: 1;
+  }
+}
+
+/* --- Chips --------------------------------------------------------------- */
+
+.chip {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition),
+    background-color var(--transition);
+}
+
+.chip:hover {
+  color: var(--text-main);
+  border-color: var(--line-strong);
+}
+
+.chip[aria-pressed="true"] {
+  color: var(--accent-contrast);
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* --- Vehicle card -------------------------------------------------------- */
+
+.vehicle-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.vehicle-card:hover {
+  border-color: var(--accent-primary);
+}
+
+/* Toda la ficha es un único enlace (S20): el <a> envuelve foto, nombre, datos
+   y CTA. Hereda el color del texto y no arrastra el subrayado del navegador. */
+.vehicle-card__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Foco por teclado: el contorno se dibuja dentro de la ficha (el borde del
+   artículo es el mismo acento, así no hay dos marcos compitiendo). */
+.vehicle-card__link:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+.vehicle-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  /* Caja fija 4:3: la foto se adapta recortada, venga del stock (srcset 600/
+     1200) o del panel (URL remota sin variantes). */
+  aspect-ratio: 4 / 3;
+  background: var(--surface-inset);
+  border-bottom: 1px solid var(--line);
+}
+
+.vehicle-card__media svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  padding: 1.5rem 1rem;
+}
+
+/* Photos fade in over their reserved box: no flash of half-painted cards. */
+.vehicle-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 25%,
+    color-mix(in oklab, var(--text-main) 9%, transparent) 45%,
+    transparent 65%
+  );
+  background-size: 240% 100%;
+  animation: media-shimmer 1.3s linear infinite;
+  pointer-events: none;
+}
+
+.vehicle-card__media:has(.vehicle-card__image[data-loaded])::after {
+  opacity: 0;
+  animation: none;
+}
+
+/* El fallback de silueta también cierra el shimmer (JS marca la caja). */
+.vehicle-card__media[data-loaded]::after {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes media-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* Silueta de respaldo: se pinta con el color del tema mediante una máscara. */
+.vehicle-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: color-mix(in oklab, var(--text-muted) 72%, transparent);
+  -webkit-mask: url("/img/silueta-auto.webp") center / contain no-repeat;
+  mask: url("/img/silueta-auto.webp") center / contain no-repeat;
+}
+
+.vehicle-card__image {
+  opacity: 0;
+  width: 100%;
+  height: auto;
+  /* Foto de stock del modelo: encuadre 4:3, sin texto. */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background: var(--bg-primary);
+  transition: opacity 320ms ease, transform 0.35s ease, filter var(--transition);
+}
+
+.vehicle-card__image[data-loaded],
+.detail__main[data-loaded] {
+  opacity: 1;
+}
+
+.detail__main {
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail__main {
+    opacity: 1;
+  }
+}
+
+.vehicle-card:hover .vehicle-card__image {
+  transform: scale(1.04);
+}
+
+.vehicle-card__media {
+  transition: transform 0.2s ease, box-shadow var(--transition);
+  transform-style: preserve-3d;
+}
+
+.vehicle-card__tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.32rem 0.6rem;
+  background: #111111;
+  border: 0;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Placeholders drawn before the catalogue renders. */
+.catalog-skeleton {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-border-radius);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.catalog-skeleton__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-inset);
+}
+
+.catalog-skeleton__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 25%,
+    color-mix(in oklab, var(--text-main) 9%, transparent) 45%,
+    transparent 65%
+  );
+  background-size: 240% 100%;
+  animation: media-shimmer 1.3s linear infinite;
+}
+
+.catalog-skeleton__body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.2rem 1.25rem 1.35rem;
+}
+
+.skeleton-line {
+  display: block;
+  height: 0.95rem;
+  border-radius: 0;
+  background: color-mix(in oklab, var(--text-main) 10%, transparent);
+}
+
+.skeleton-line--short {
+  width: 45%;
+}
+
+.skeleton-line--tag {
+  width: 68%;
+  height: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-skeleton__media::after {
+    animation: none;
+  }
+}
+
+.vehicle-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.2rem 1.25rem 1.35rem;
+  flex: 1;
+}
+
+.vehicle-card__name {
+  margin: 0;
+  font-size: 1.02rem;
+  /* Sentence case con peso fuerte: menos rugido, más jerarquía por peso. */
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mini-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+/* Sin cajitas: datos separados por un punto, color tenue. */
+.mini-specs {
+  gap: 0.5rem;
+}
+
+.mini-specs li {
+  padding: 0;
+  border: 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-specs li + li::before {
+  content: "·";
+  margin-right: 0.5rem;
+  color: var(--line-strong);
+}
+
+/* CTA de la ficha: enlace con subrayado de acento, sin caja. Mantiene los
+   44px de alto para el pulgar. */
+.vehicle-card__body .btn {
+  margin-top: auto;
+  align-self: start;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 0.55rem 0.1rem;
+  min-height: 44px;
+  letter-spacing: 0.14em;
+}
+
+.vehicle-card__body .btn:hover {
+  border-bottom-color: var(--accent-primary);
+}
+
+/* CTA de la ficha: se ve como botón pero es texto dentro del enlace único de
+   la tarjeta (sin controles anidados). El puntero sigue siendo el del enlace. */
+.vehicle-card__cta {
+  cursor: pointer;
+}
+
+/* --- Financiación: carrusel de planes (S16) ------------------------------- */
+
+/* Una celda más de la grilla: misma huella que una ficha de auto (alto
+   completo de la celda, CTA anclado abajo). Los marcos son delicados, sin
+   sombra: superficie del tema, una línea fina y un acento de 2px arriba. */
+.promo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent-primary);
+  border-radius: var(--card-border-radius);
+  color: var(--text-main);
+  min-height: 100%;
+  box-shadow: none;
+}
+
+.promo-card__body {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.promo-card__eyebrow {
+  margin: 0;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.promo-card__title {
+  margin: 0 0 0.15rem;
+  font-size: 1.1rem;
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
+.promo-card__copy {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* Flechas a los costados del plan visible, nunca encima del texto. */
+.financing-carousel__viewport {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+  /* Centrado en el aire libre: el CTA sigue pinneado al pie. */
+  margin-block: auto;
+}
+
+/* La ventana de recorte del plan visible. Vive en su propio elemento: la pista
+   que se traslada no puede ser la que recorta, porque el recorte viajaría con
+   el `translateX` y el plan se saldría de la celda (bug de S26 en celular). */
+.financing-carousel__window {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.financing-carousel__track {
+  display: flex;
+  min-width: 0;
+  /* Sin `overflow` acá: recorta la ventana, no la pista. */
+  /* Deslizamiento suave, no rápido: 420ms, dentro del rango 350–450. */
+  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.financing-plan {
+  flex: 0 0 100%;
+  display: grid;
+  gap: 0.2rem;
+  place-items: center;
+  min-width: 0;
+  padding: 0.9rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-border-radius);
+  background: var(--bg-primary);
+  text-align: center;
+  transition: border-color 300ms ease, background-color 300ms ease;
+}
+
+/* El plan visible es el principal: un acento fino, nada de sombras. */
+.financing-plan.is-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.financing-plan__amount {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4.2vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.financing-plan__unit {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.financing-plan__note {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.financing-carousel__arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  /* 44px de alto: el pulgar acierta sin apuntar fino. */
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--card-border-radius);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.financing-carousel__arrow:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--accent-ink);
+}
+
+.financing-carousel__arrow:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* En los extremos no hay plan: la flecha se apaga sin desaparecer. */
+.financing-carousel__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.promo-card .btn {
+  width: 100%;
+}
+
+/* Menos movimiento: el cambio de plan es instantáneo. JS lo marca en el
+   propio carrusel, así no depende solo de la media query. */
+.financing-carousel[data-motion="off"] .financing-carousel__track {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .financing-carousel__track,
+  .financing-plan {
+    transition: none;
+  }
+}
+
+/* --- Nuevos ingresos: carrusel de los últimos 5 (S13) --------------------- */
+
+/* La sección se inyecta desde `catalog.js` justo antes del catálogo. Las
+   fichas son las mismas del catálogo, así que acá no se repiten: solo el
+   marco de la sección y el carril que las desliza. */
+.new-arrivals.section {
+  padding-block: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.new-arrivals .section__head {
+  margin-bottom: 1.1rem;
+}
+
+.new-arrivals__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.new-arrivals__lead {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Flechas a los costados, nunca encima de las fichas. */
+.new-arrivals__viewport {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Ventana de recorte del carril. El carril se traslada, así que el recorte
+   tiene que quedar en un padre quieto: si estuviera en el carril, la ventana
+   se iría con el `translateX` y el carrusel se saldría de su columna (S26).
+   El aire vertical deja respirar el resalte de la ficha principal. */
+.new-arrivals__window {
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
+.new-arrivals__track {
+  /* Poco espacio entre cuadrado y cuadrado: el aire sale del carril (la mitad
+     a cada lado de la ficha), así el paso del carrusel sigue siendo exacto. */
+  --new-arrivals-gap: 0.5rem;
+  /* Fichas por vista: una en el celular, tres desde 601px (el mismo corte que
+     usa `catalog.js` para calcular el paso de las flechas). */
+  --new-arrivals-per-view: 1;
+  display: flex;
+  min-width: 0;
+  /* Sin `overflow` acá: recorta la ventana, no el carril. */
+  /* Deslizamiento lento y suave: 520ms, dentro del rango pedido (450–600). */
+  transition: transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Arrastre con el dedo o el mouse (S26): el carrusel se queda con el gesto
+     horizontal y la página sigue scrolleando en vertical. */
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.new-arrivals__slide {
+  display: flex;
+  flex: 0 0 calc(100% / var(--new-arrivals-per-view));
+  min-width: 0;
+  padding-inline: calc(var(--new-arrivals-gap) / 2);
+  box-sizing: border-box;
+}
+
+/* Marco delicado heredado del catálogo (1px, sin sombra); la ficha principal
+   suma apenas un borde de acento y una elevación de 2px. Las tres fichas de la
+   vista quedan de la misma altura, con el CTA alineado abajo. */
+.new-arrivals__slide .vehicle-card {
+  flex: 1 1 auto;
+  transition: border-color var(--transition), transform var(--transition),
+    background-color var(--transition);
+}
+
+.new-arrivals__slide.is-active .vehicle-card {
+  border-color: var(--accent-primary);
+}
+
+.new-arrivals[data-motion="on"] .new-arrivals__slide.is-active .vehicle-card {
+  transform: translateY(-2px);
+}
+
+/* Arrastrando: el carril sigue al puntero sin transición y la manito se
+   cierra. El snap vuelve al soltar (520 ms, o instantáneo con menos motion). */
+.new-arrivals[data-dragging] .new-arrivals__track {
+  transition: none;
+  cursor: grabbing;
+}
+
+.new-arrivals__arrow {
+  display: grid;
+  place-items: center;
+  /* 44px de lado: el pulgar acierta sin apuntar fino. */
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--card-border-radius);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.new-arrivals__arrow:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--accent-ink);
+}
+
+.new-arrivals__arrow:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* En los extremos no hay ficha: la flecha se apaga sin desaparecer. */
+.new-arrivals__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (min-width: 601px) {
+  .new-arrivals__track {
+    --new-arrivals-per-view: 3;
+  }
+}
+
+/* Menos movimiento: el cambio de ficha es instantáneo y la principal no se
+   eleva. JS lo marca en la propia sección, así no depende solo de la consulta. */
+.new-arrivals[data-motion="off"] .new-arrivals__track {
+  transition: none;
+}
+
+.new-arrivals[data-motion="off"] .new-arrivals__slide .vehicle-card {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-arrivals__track,
+  .new-arrivals__slide .vehicle-card {
+    transition: none;
+  }
+}
+
+/* En pantallas angostas el encabezado se apila y las flechas no roban ancho a
+   la única ficha visible. */
+@media (max-width: 600px) {
+  .new-arrivals .section__head {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.4rem;
+  }
+
+  .new-arrivals__viewport {
+    gap: 0.35rem;
+  }
+}
+
+/* --- Modal --------------------------------------------------------------- */
+
+.modal {
+  width: min(100% - 2rem, 640px);
+  max-height: min(90vh, 800px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  overflow: auto;
+}
+
+.modal::backdrop {
+  background: rgb(3 6 12 / 0.78);
+}
+
+.modal--wide {
+  width: min(100% - 2rem, 860px);
+}
+
+/* Small centred prompt: who is writing before WhatsApp opens. */
+.modal--contact {
+  width: min(100% - 2rem, 430px);
+}
+
+.modal--contact .modal__sub {
+  margin: 0 0 0.35rem;
+}
+
+.modal--contact .modal__title {
+  text-wrap: balance;
+}
+
+.contact-dialog__submit {
+  width: 100%;
+  margin-top: 1.1rem;
+}
+
+.contact-dialog__note {
+  margin: 0.9rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* En el celular la cruz de cierre crece a 44 px: es el único control del
+   diálogo y el pulgar tiene que acertarle. */
+@media (max-width: 600px) {
+  .modal__close {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.modal__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 1.5rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal__title {
+  margin: 0;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.modal__sub {
+  margin: 0.3rem 0 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.modal__body {
+  padding: 1.25rem 1.5rem 1.6rem;
+}
+
+.modal__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  background: var(--bg-primary);
+  cursor: pointer;
+  flex: none;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.modal__close:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-ink);
+}
+
+.tech-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.tech-table th,
+.tech-table td {
+  padding: 0.6rem 0.2rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.tech-table th {
+  width: 48%;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tech-table td {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Panels & forms ------------------------------------------------------ */
+
+.panel {
+  padding: clamp(1.25rem, 2.5vw, 1.9rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: var(--ring);
+}
+
+/* Larger date field and a bigger calendar trigger ("mini pestaña"). */
+.field input[type="date"] {
+  min-height: 56px;
+  font-size: 1rem;
+  padding-right: 0.5rem;
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0.9;
+  transition: background-color var(--transition), opacity var(--transition);
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  background: var(--accent-soft);
+  opacity: 1;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 96px;
+  font-family: inherit;
+}
+
+.field input[type="file"] {
+  padding: 0.55rem 0.6rem;
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.field input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.field input[type="file"]::file-selector-button:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field__error {
+  min-height: 1.1em;
+  font-size: 0.7rem;
+  color: var(--danger);
+}
+
+.field__hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 620px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Feedback ------------------------------------------------------------ */
+
+.alert {
+  margin-top: 1.25rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-primary);
+  background: var(--surface-2);
+  font-size: 0.88rem;
+}
+
+.alert p {
+  margin: 0;
+}
+
+.alert[data-tone="success"] {
+  border-left-color: #22c55e;
+}
+
+.alert[data-tone="error"] {
+  border-left-color: #ff5a5f;
+}
+
+.alert__code {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--accent-primary);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+
+.reservations {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.reservation {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+}
+
+.reservation__code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.reservation__meta {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* --- Contact ------------------------------------------------------------- */
+
+.contact-list {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1rem;
+}
+
+.contact-item {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.contact-item__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  color: var(--accent-ink);
+}
+
+.contact-item dt {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-item dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.contact-item a:hover {
+  color: var(--accent-ink);
+}
+
+.footer__credits {
+  max-width: 62ch;
+  margin: 0.85rem 0 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.footer__credits a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Footer logo: same artwork used as a mask, filled with the palette tone. */
+.brand__logo--mask {
+  display: block;
+  width: 103px;
+  height: 48px;
+  flex: none;
+  background-color: var(--footer-brand);
+  -webkit-mask: url("/img/logo-fox-white-2026.webp") center / contain no-repeat;
+  mask: url("/img/logo-fox-white-2026.webp") center / contain no-repeat;
+  /* Ink centroid sits ~16 % left of the box (the tail is thin): nudge it
+     right so it reads centred under the wordmark. */
+  translate: 14px -3px;
+}
+
+.site-footer .brand__sub {
+  color: var(--footer-brand);
+}
+
+/* --- Trust badges -------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-width: 62px;
+  height: 48px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line-strong);
+  color: var(--text-muted);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.badge strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+}
+
+.site-footer {
+  position: relative;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Direct contact ------------------------------------------------------ */
+
+.contact-direct {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.contact-direct__lead {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  color: var(--text-muted);
+}
+
+.contact-direct__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.contact-direct__actions .btn {
+  width: 100%;
+  text-align: center;
+}
+
+.contact-direct__data {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-direct__data dt {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-direct__data dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+}
+
+/* --- Mode toggle (bottom-right, above the WhatsApp button) ---------------- */
+
+/* Modo claro/oscuro: botón chico dentro de la barra fija, a la derecha. */
+.nav-mode {
+  position: absolute;
+  right: clamp(0.6rem, 1.6vw, 1.1rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.nav-mode:hover,
+.nav-mode:focus-visible {
+  color: var(--accent-ink);
+}
+
+.nav-mode:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.nav-mode__icon {
+  display: none;
+}
+
+/* En el celular el botón de modo es un cuadrado de 44 px (área táctil) con el
+   mismo ícono de 17 px adentro. El `right` se corre 5 px para que el ícono
+   quede a la misma distancia del borde que antes de agrandar la caja. */
+@media (max-width: 700px) {
+  .nav-mode {
+    width: 44px;
+    height: 44px;
+    right: 0.3rem;
+  }
+}
+
+/* The icon shows the mode you are in. */
+[data-mode="dark"] .nav-mode__icon--moon,
+[data-mode="light"] .nav-mode__icon--sun {
+  display: block;
+}
+
+/* --- WhatsApp float ------------------------------------------------------ */
+
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  left: auto;
+  bottom: 18px;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--wa-bg);
+  color: var(--wa-fg);
+  border: 1px solid var(--wa-ring);
+  box-shadow: var(--wa-shadow);
+  /* One list for every property: same fade-and-slide as the brand and the
+     burger. A second `transition` here used to drop the opacity/translate
+     ones, so the button popped instead of easing. */
+  transition: transform var(--transition), box-shadow var(--transition),
+    background-color var(--transition), color var(--transition),
+    border-color var(--transition), opacity var(--transition),
+    translate var(--transition), visibility var(--transition);
+}
+
+/* It steps aside over the welcome stage (one logo at a time), but the footer
+   keeps it on screen: that is the moment the visitor decides to write. */
+/* Same entrance as the top-left chrome: fade plus a short slide. */
+html[data-at-intro="true"] .whatsapp-float {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 8px;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  transform: translateY(-2px) scale(1.03);
+  background: #25d366;
+  color: #05230f;
+  border-color: #25d366;
+  box-shadow: 0 18px 36px -12px rgb(0 0 0 / 0.55);
+}
+
+@media (max-width: 560px) {
+  .whatsapp-float {
+    width: 50px;
+    height: 50px;
+    right: 14px;
+    left: auto;
+    bottom: 12px;
+  }
+}
+
+/* --- Vehicle detail page ------------------------------------------------- */
+
+.subpage,
+#vehicle-detail {
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+/* Clear the floating brand pill on small screens. */
+@media (max-width: 900px) {
+  .subpage,
+  #vehicle-detail {
+    padding-top: 4.75rem;
+  }
+}
+
+.detail__back,
+.subpage__back {
+  margin-bottom: 1.5rem;
+}
+
+.detail__title,
+.subpage__title {
+  margin-bottom: 0.4rem;
+}
+
+.detail__price {
+  font-family: var(--font-ui);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  margin-bottom: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.detail__main {
+  width: 100%;
+  height: auto;
+  /* Ficha: la misma foto de stock, en grande. */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--bg-primary);
+  border: 1px solid var(--line);
+  background: var(--bg-secondary);
+}
+
+.detail__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.detail__thumb {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--bg-secondary);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--transition), opacity var(--transition);
+  opacity: 0.7;
+}
+
+.detail__thumb img {
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  display: block;
+}
+
+.detail__thumb:hover,
+.detail__thumb[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+  opacity: 1;
+}
+
+.detail__subtitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-md);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0.5rem;
+}
+
+.detail__cta {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .detail__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Institutional / placeholder subpages -------------------------------- */
+
+.subpage {
+  max-width: 78ch;
+}
+
+.subpage__text {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.subpage__placeholder {
+  margin-top: 2rem;
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed var(--line-strong);
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* --- Misc ---------------------------------------------------------------- */
+
+.alert__link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   Phones — compact catalogue: two cards per row, tap targets intact.
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .vehicle-card__media img,
+  .vehicle-card__image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .vehicle-card__tag {
+    top: 0.4rem;
+    left: 0.4rem;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.48rem;
+    letter-spacing: 0.08em;
+  }
+
+  .vehicle-card__body {
+    gap: 0.45rem;
+    padding: 0.6rem 0.65rem 0.7rem;
+  }
+
+  .vehicle-card__name {
+    font-size: 0.76rem;
+    letter-spacing: 0;
+  }
+
+  .mini-specs {
+    gap: 0.2rem;
+  }
+
+  .mini-specs li {
+    padding: 0.12rem 0.35rem;
+    font-size: 0.62rem;
+  }
+
+  /* Year + mileage only: the third chip is the version and wraps too much. */
+  .mini-specs li:nth-child(n + 3) {
+    display: none;
+  }
+
+  .vehicle-card__body .btn {
+    min-height: 44px;
+    padding: 0.3rem 0.2rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.02em;
+  }
+
+
+
+  /* The financing carousel is one more card, same footprint as a car, with
+     compact plans and thumb-sized arrows. */
+  .catalog__grid > .promo-card {
+    padding: 0.7rem 0.6rem;
+    gap: 0.5rem;
+  }
+
+  .catalog__grid > .promo-card .promo-card__eyebrow {
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+  }
+
+  .catalog__grid > .promo-card .promo-card__title {
+    margin-bottom: 0.1rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .catalog__grid > .promo-card .promo-card__copy {
+    font-size: 0.62rem;
+    line-height: 1.3;
+  }
+
+  .catalog__grid > .promo-card .financing-carousel__viewport {
+    gap: 0.25rem;
+  }
+
+  .catalog__grid > .promo-card .financing-carousel__arrow {
+    position: relative;
+    z-index: 1;
+    width: 22px;
+    height: 44px;
+    font-size: 0.95rem;
+  }
+
+  /* El área táctil llega a 44 px de ancho (el plan visible no se clickea)
+     sin robarle 22 px de ancho al plan. `z-index` la pone por encima del plan,
+     que si no se queda con la mitad del área. */
+  .catalog__grid > .promo-card .financing-carousel__arrow::before {
+    content: "";
+    position: absolute;
+    inset: 0 -11px;
+  }
+
+  .catalog__grid > .promo-card .financing-plan {
+    padding: 0.45rem 0.3rem;
+  }
+
+  .catalog__grid > .promo-card .financing-plan__amount {
+    font-size: 1.3rem;
+  }
+
+  .catalog__grid > .promo-card .financing-plan__unit {
+    margin-top: 0.1rem;
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+  }
+
+  .catalog__grid > .promo-card .financing-plan__note {
+    font-size: 0.56rem;
+  }
+
+  .catalog__grid > .promo-card .btn {
+    min-height: 44px;
+    padding: 0.3rem 0.25rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .contact-direct__lead {
+    text-align: center;
+  }
+
+  .contact-direct__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Banner grande inicial: una sola foto del salón (src/js/hero-banner.js).
+   Sin carrusel (S27) no hay diapositivas que rotar ni zoom que recortar: la
+   pista solo cubre el fondo estático del salón con la foto nocturna.
+   ========================================================================== */
+
+.showroom__track {
+  position: absolute;
+  inset: 0;
+  /* Sobre el fondo estático del salón, bajo el velo de lectura (::before). */
+  z-index: 0;
+}
+
+.hero-banner__figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.hero-banner__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* La foto se recorta dentro de su caja: sin escalas que empujen el ancho
+     del documento (el desborde horizontal de las fichas en el celular). */
+  object-fit: cover;
+}
+
+/* Leyenda de la foto: arriba a la derecha, sobre el desvanecido superior;
+   abajo a la izquierda vive el copy del salón. */
+.hero-banner__figure figcaption {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  padding: 0.28rem 0.55rem;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgb(0 0 0 / 0.4);
+}
+
+
+/* ==========================================================================
+   Retoques de diseño: refuerzo de hover y foco, sin salir de la estética
+   plana de la marca (sin sombras, superficies planas, acento cálido)
+   ========================================================================== */
+
+/* El nombre del modelo se enciende con el acento al pasar el cursor. */
+.vehicle-card .vehicle-card__name {
+  transition: color var(--transition);
+}
+
+.vehicle-card:hover .vehicle-card__name,
+.vehicle-card:focus-within .vehicle-card__name {
+  color: var(--accent-primary);
+}
+
+/* Foco por teclado sobre la tarjeta: mismo acento que el hover del mouse. */
+.vehicle-card:focus-within {
+  border-color: var(--accent-primary);
+}
+
+/* La etiqueta "0 km" respira un poco más sobre la foto. */
+.vehicle-card__tag {
+  letter-spacing: 0.14em;
+}
+
+/* Enlaces de sección: subrayado con el acento solo al foco, sin ruido visual. */
+.skip-link:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Catálogo dinámico: aparición al bajar y botón "Ver todo el catálogo"
+   ========================================================================== */
+
+/* Las fichas entran cuando el scroll las alcanza: suben 14px y se funden.
+   JS agrega .is-visible vía IntersectionObserver; sin JS quedan visibles. */
+.vehicle-card,
+.promo-card,
+.catalog__more {
+  opacity: 1;
+}
+
+.catalog__grid .vehicle-card:not(.is-visible),
+.catalog__grid .promo-card:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.catalog__grid .vehicle-card.is-visible,
+.catalog__grid .promo-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+/* Escalonado sutil: cada ficha de la fila arranca un poco más tarde. */
+.catalog__grid .vehicle-card.is-visible:nth-child(2) { transition-delay: 0.06s; }
+.catalog__grid .vehicle-card.is-visible:nth-child(3) { transition-delay: 0.12s; }
+.catalog__grid .vehicle-card.is-visible:nth-child(4) { transition-delay: 0.18s; }
+
+.catalog__more {
+  grid-column: 1 / -1;
+  justify-self: center;
+  min-width: min(320px, 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog__grid .vehicle-card:not(.is-visible),
+  .catalog__grid .promo-card:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Nombre del auto en la ficha técnica: mismo criterio que las tarjetas. */
+.detail__title {
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Catálogo: cabeza centrada (S19)
+   El título y el eyebrow ocupan el ancho completo en una columna centrada; el
+   viejo texto lateral baja debajo del título y acompaña el eje, sin quedar
+   escondido. El scope `#catalogo` evita tocar las otras secciones, cuyas
+   cabeceras viven en layout.css.
+   ========================================================================== */
+
+#catalogo .section__head {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  text-align: center;
+}
+
+/* "Catálogo 2026" gana tamaño y aire: Roboto 700 en mayúsculas con tracking
+   amplio, el mismo criterio de los títulos de sección. */
+#catalogo .section__eyebrow {
+  justify-content: center;
+  margin-bottom: 0.55rem;
+  font-size: clamp(0.82rem, 1.4vw, 0.95rem);
+  letter-spacing: 0.3em;
+}
+
+#catalogo .section__eyebrow::before {
+  width: 44px;
+}
+
+/* ==========================================================================
+   Catálogo: motion sutil del filtro (S12)
+   Apertura suave del panel, foco progresivo en los campos y un fundido corto
+   cuando los filtros vuelven a pintar la grilla (JS agrega .is-refreshing).
+   ========================================================================== */
+
+.catalog__filters[open] .catalog__filters-body {
+  animation: catalog-filters-open 220ms ease both;
+}
+
+@keyframes catalog-filters-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Los campos del filtro respiran al enfocarse: el anillo entra con transición,
+   sin saltos, y el borde toma el acento. */
+.catalog__filters-body :is(input, select) {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.catalog__filters-body :is(input, select):focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: var(--ring);
+}
+
+/* Re-render por filtro: un pulso de opacidad de 260ms, deliberadamente leve. */
+.catalog__grid {
+  transition: opacity 200ms ease;
+}
+
+.catalog__grid.is-refreshing {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog__filters[open] .catalog__filters-body {
+    animation: none;
+  }
+
+  .catalog__grid {
+    transition: none;
+  }
+
+  .catalog__grid.is-refreshing {
+    opacity: 1;
+  }
+
+  .catalog__filters-body :is(input, select) {
+    transition: none;
+  }
+}

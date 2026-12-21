@@ -1,0 +1,173 @@
+/* Self-hosted latin subset (preloaded in index.html). Roboto ships as one
+   variable file, so every weight resolves from the same download. */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("/fonts/roboto-latin-var.woff2") format("woff2");
+}
+
+/* ==========================================================================
+   Eskina — design tokens
+   Dos ejes, pero el acento está fijo en azul (S5):
+     [data-accent="blue"]           → color de marca
+     [data-mode="dark|light"]       → superficies y texto
+   Dealer palette: flat surfaces, near-black chrome, one accent, no glass.
+   ========================================================================== */
+
+[data-accent="blue"] {
+  --accent-primary: #0b3d91;
+  --accent-contrast: #ffffff;
+  /* Readable tint for accent text on the black footer. */
+  --footer-brand: #718fbf;
+  --header-bg: #0b3d91;
+  --header-fg: #ffffff;
+  --header-muted: color-mix(in oklab, #ffffff 80%, #0b3d91);
+  --header-line: color-mix(in oklab, #ffffff 28%, transparent);
+  --header-hover: color-mix(in oklab, #ffffff 16%, transparent);
+  --header-logo-filter: invert(1);
+}
+
+/* Paletas red/gold: retiradas del sitio (S5). Se conservan como registro
+   histórico en odd/ y ya no tienen reglas vivas que las referencien. */
+
+[data-mode="dark"] {
+  --bg-primary: #1e1e20;
+  --bg-secondary: #29292b;
+  --text-main: #f5f5f5;
+  --text-muted: #a6a6a6;
+  --border-color: #454547;
+  --accent-ink: color-mix(in oklab, var(--accent-primary) 52%, #ffffff 48%);
+  --accent-soft: color-mix(in oklab, var(--accent-primary) 16%, #1b1b1b 84%);
+  --surface: var(--bg-secondary);
+  --surface-inset: var(--bg-primary);
+  --surface-2: var(--bg-secondary);
+  --text-inverse: #ffffff;
+  --danger: #ff8f9a;
+  --shadow-lift: none;
+  --wa-bg: #25d366;
+  --wa-fg: #05230f;
+  --wa-ring: #1da851;
+  --wa-shadow: 0 16px 32px -18px rgb(0 0 0 / 0.75);
+  --nav-hover: var(--accent-ink);
+  color-scheme: dark;
+}
+
+[data-mode="light"] {
+  --bg-primary: #f6f4ef;
+  --bg-secondary: #ffffff;
+  --text-main: #171717;
+  --text-muted: #5d5d5d;
+  --border-color: #d9d5cb;
+  --accent-ink: color-mix(in oklab, var(--accent-primary) 80%, #000000 20%);
+  --accent-soft: color-mix(in oklab, var(--accent-primary) 10%, #ffffff 90%);
+  --surface: var(--bg-secondary);
+  --surface-inset: var(--bg-primary);
+  --surface-2: var(--bg-secondary);
+  --text-inverse: #ffffff;
+  --danger: #b0061d;
+  --shadow-lift: none;
+  --wa-bg: #25d366;
+  --wa-fg: #05230f;
+  --wa-ring: #1da851;
+  --wa-shadow: 0 12px 26px -16px rgb(0 0 0 / 0.45);
+  --nav-hover: var(--accent-ink);
+  color-scheme: light;
+}
+
+/* --- Derived (mode-independent) ------------------------------------------ */
+
+:root {
+  --accent-hover: color-mix(in oklab, var(--accent-primary) 88%, #000000 12%);
+  --line: var(--border-color);
+  --line-strong: color-mix(in oklab, var(--border-color) 45%, var(--text-main) 55%);
+
+  --font-ui: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-ui);
+  --font-body: var(--font-ui);
+
+  /* Fluid type scale (clamp = legible from 375px to 1440px+). */
+  --fs-display-xl: clamp(2.35rem, 5.2vw, 4rem);
+  --fs-display-lg: clamp(1.75rem, 3.6vw, 2.75rem);
+  --fs-display-md: clamp(1.2rem, 2vw, 1.6rem);
+  --fs-body-lg: clamp(1.02rem, 1.1vw, 1.15rem);
+  --fs-body: clamp(0.98rem, 0.94rem + 0.15vw, 1.05rem);
+  --fs-ui: clamp(0.7rem, 0.66rem + 0.12vw, 0.78rem);
+
+  /* Square frames: the whole visual system shares one radius token. */
+  --card-border-radius: 0px;
+  --container: 1260px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --radius-sm: 0px;
+  --radius: 0px;
+  --radius-lg: 0px;
+  --shadow-card: none;
+  --ring: 0 0 0 2px var(--bg-secondary), 0 0 0 4px var(--accent-primary);
+  --transition: 0.25s ease;
+  --header-h: 58px;
+  --scroll: 0;
+}
+
+/* --- Logo metal -----------------------------------------------------------
+   Same artwork and sweep as before, in two finishes: light silver for dark
+   surfaces and dark silver for light ones. The footer always sits on black,
+   so it keeps the light finish in both modes.
+   ----------------------------------------------------------------------- */
+
+:root {
+  --logo-metal-invert: linear-gradient(
+    150deg,
+    #ffffff 0%,
+    #d9e0e8 18%,
+    #97a2b0 38%,
+    #f4f7fa 54%,
+    #aeb8c4 72%,
+    #ffffff 100%
+  );
+  --logo-metal: var(--logo-metal-invert);
+}
+
+[data-mode="light"] {
+  --logo-metal: linear-gradient(
+    150deg,
+    #4a525d 0%,
+    #99a3b0 20%,
+    #333a44 42%,
+    #c7ced6 58%,
+    #5c6572 78%,
+    #2b3138 100%
+  );
+}
+
+/* Phones: a tighter type scale keeps the page compact without shrinking below a
+   comfortable reading size. */
+@media (max-width: 600px) {
+  :root {
+    --fs-display-xl: clamp(1.95rem, 8vw, 2.5rem);
+    --fs-display-lg: clamp(1.5rem, 6vw, 1.95rem);
+    --fs-display-md: clamp(1.1rem, 4.4vw, 1.3rem);
+    --fs-body-lg: 1rem;
+    --fs-body: 0.97rem;
+    --fs-ui: 0.7rem;
+    --gutter: 1rem;
+  }
+}
+
+/* ==========================================================================
+   Browser surfaces: las partes que dibuja el navegador también llevan la
+   marca — selección de texto, scrollbar, controles de formulario.
+   ========================================================================== */
+
+::selection {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+}
+
+html {
+  scrollbar-color: var(--line-strong) transparent;
+  accent-color: var(--accent-primary);
+  caret-color: var(--accent-primary);
+}

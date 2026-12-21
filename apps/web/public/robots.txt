@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# El catálogo usa rutas con # (hash) para la ficha de cada vehículo y esas
+# rutas no son indexables. El sitemap se genera en el build cuando existe
+# VITE_SITE_URL; conviene declararlo acá cuando el dominio esté definido.

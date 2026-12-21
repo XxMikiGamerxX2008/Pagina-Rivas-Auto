@@ -1,0 +1,34 @@
+{
+  "name": "eskina-concesionaria",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio estático de Concesionaria Eskina (Gualeguaychú, Entre Ríos): catálogo de autos, fichas técnicas, mapa y contacto por WhatsApp.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:e2e": "vite build --mode e2e",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "verify": "npm run lint && npm test && npm run build && npm run test:e2e",
+    "check:supabase": "node scripts/check-supabase.mjs",
+    "images": "python scripts/optimize-images.py"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "eslint": "^9.0.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.0"
+  }
+}
