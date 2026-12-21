@@ -100,3 +100,10 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   vectoriales verdes y hover blanco.
 - L9 (ronda 6, ajuste cromático). Degradado de «RIVAS» corregido a blanco →
   verde neón (`#FFFFFF → #29C425`, 180deg); resto del logo sin cambios.
+- L10 (ronda 7, fondo del hero). «Aquí tienes ... rivasautos.webp esta es la
+  dirección de la imagen correcta, ignorá por completo la anterior imagen»:
+  el banner SVG dibujado a mano se reemplaza por la foto nocturna real del
+  salón (`Imagenes/rivasautos.webp`, copiada a `public/img/rivasautos.webp`
+  con variante 800w), como fondo exclusivo con overlay oscuro (0.55) para el
+  contraste del texto; encuadre al 30% para dejar visible el cartel; OG image
+  apunta a la foto real.

@@ -399,13 +399,17 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
   display: flex;
   align-items: center;
   min-height: clamp(340px, 46vw, 460px);
-  background-color: #1a1a1c;
-  /* Foto nocturna del salón (S1): fondo estático sin JS. La foto es 2.67:1 y
-     la franja de escritorio todavía más apaisada, así que el encuadre sube
-     para no cortar el letrero iluminado de arriba a la derecha (S4). */
-  background-image: url("/img/banner-rivas-1600.svg");
+  /* Fondo exclusivo: foto nocturna real del salón de Rivas Auto
+     (public/img/rivasautos.webp). Sin texturas ni degradados de marca acá:
+     la foto + un velo oscuro sutil sostienen el contraste del texto. */
+  background-image:
+    linear-gradient(rgba(18, 18, 18, 0.55), rgba(18, 18, 18, 0.55)),
+    url("/img/rivasautos.webp");
   background-size: cover;
-  background-position: 50% 22%;
+  /* Encuadre arriba del centro: el cartel RIVAS AUTO queda visible sobre el
+     titular, sin cortarse por el recorte vertical de cover. */
+  background-position: 50% 30%;
+  background-repeat: no-repeat;
   border-bottom: 1px solid var(--line);
 }
 
@@ -426,9 +430,9 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
   z-index: 1;
   background: linear-gradient(
     100deg,
-    rgb(0 0 0 / 0.88) 0%,
-    rgb(0 0 0 / 0.66) 46%,
-    rgb(0 0 0 / 0.3) 100%
+    rgb(0 0 0 / 0.72) 0%,
+    rgb(0 0 0 / 0.5) 46%,
+    rgb(0 0 0 / 0.18) 100%
   );
 }
 
@@ -1129,7 +1133,10 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 /* Phones get the 800px hero: half the bytes for the same look. */
 @media (max-width: 720px) {
   .showroom {
-    background-image: url("/img/banner-rivas-800.svg");
+    background-image:
+      linear-gradient(rgba(18, 18, 18, 0.55), rgba(18, 18, 18, 0.55)),
+      url("/img/rivasautos-800.webp");
+    background-position: center 35%;
     /* S24: el copy se apoya abajo, no centrado. En el celular el ancho lo
        ocupa todo el texto, así que el titular quedaba justo sobre el letrero
        iluminado (la franja 11,5%–30% de la foto). Anclado abajo, el letrero

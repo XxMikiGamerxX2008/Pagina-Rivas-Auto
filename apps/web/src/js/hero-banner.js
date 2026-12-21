@@ -17,11 +17,11 @@
  * estático del salón de `layout.css`.
  */
 const PHOTO = {
-  src: "/img/banner-rivas-1600.svg",
-  srcNarrow: "/img/banner-rivas-800.svg",
+  src: "/img/rivasautos.webp",
+  srcNarrow: "/img/rivasautos-800.webp",
   // Fondo gráfico del showroom: sin foto real ni pie de foto (decisión de
   // maqueta Rivas Auto).
-  alt: "Fondo del showroom de Rivas Auto: pared con panal hexagonal y franja diagonal verde de marca",
+  alt: "Salón de Rivas Auto de noche: fachada con el cartel verde de marca y los vehículos en exhibición",
 };
 
 export function initHeroBanner({ doc }) {
