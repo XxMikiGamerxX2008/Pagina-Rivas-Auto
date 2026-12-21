@@ -98,3 +98,5 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   tarjetas eliminada por completo; sección Hablemos con hipervínculos a
   Instagram (`@rivas_auto`) y Facebook (`facebook.com/rivasauto`) con íconos
   vectoriales verdes y hover blanco.
+- L9 (ronda 6, ajuste cromático). Degradado de «RIVAS» corregido a blanco →
+  verde neón (`#FFFFFF → #29C425`, 180deg); resto del logo sin cambios.
