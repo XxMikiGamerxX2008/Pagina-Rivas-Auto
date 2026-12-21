@@ -1877,27 +1877,6 @@ html[data-at-intro="true"] .whatsapp-float {
    especificación y contacto directo, y barra de ubicación verde.
    ========================================================================== */
 
-/* Franja diagonal (dynamic slash) cruzando la foto: translúcida por encima
-   de la imagen, como en las piezas de marca (las fotos del stock son
-   rectangulares, no recortes con transparencia). */
-.vehicle-card__media::before {
-  content: "";
-  position: absolute;
-  top: -25%;
-  left: 2%;
-  width: 26%;
-  height: 150%;
-  background: linear-gradient(
-    180deg,
-    #29c425 0%,
-    color-mix(in oklab, #355e3b 55%, #29c425 45%) 100%
-  );
-  transform: rotate(-24deg);
-  z-index: 3;
-  opacity: 0.72;
-  pointer-events: none;
-}
-
 /* Badge de precio flotante (top-right): caja oscura con aro verde neón. */
 .vehicle-card__price {
   position: absolute;
@@ -1978,4 +1957,72 @@ html[data-at-intro="true"] .whatsapp-float {
 /* La pastilla de contacto y la barra respiran dentro de la columna. */
 .vehicle-card__link {
   gap: 0.2rem;
+}
+
+/* ==========================================================================
+   Rivas Auto — logo tipográfico horizontal (sin isologotipo circular)
+   RIVAS con degradado verde oscuro → blanco; AUTO blanco sólido; dos líneas
+   horizontales finas enmarcando el texto. Estático: sin barridos ni animación.
+   ========================================================================== */
+
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brand-logo__line {
+  align-self: stretch;
+  height: 2px;
+  background: var(--accent-primary);
+}
+
+.brand-logo__text {
+  font-family: var(--font-ui);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-logo__rivas {
+  background: linear-gradient(180deg, #1e4620 0%, #355e3b 42%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.brand-logo__auto {
+  color: #ffffff;
+}
+
+/* Tamaños por ubicación */
+.brand-logo--nav {
+  font-size: 1rem;
+}
+
+.brand-logo--intro {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+}
+
+.brand-logo--veil {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.brand-logo--footer {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  text-align: center;
+}
+
+/* Muy angosto: las pastillas de la tarjeta ya están apiladas; el texto de
+   contacto puede envolver sin desbordar. */
+@media (max-width: 400px) {
+  .vehicle-card__contact {
+    white-space: normal;
+  }
 }

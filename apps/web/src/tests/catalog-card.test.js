@@ -227,8 +227,7 @@ describe("price badge on the card (maqueta Rivas)", () => {
     for (const card of cards) {
       const [contact] = byClass(card, "vehicle-card__contact");
       const [place] = byClass(card, "vehicle-card__place");
-      expect(contact.textContent).toContain("3446-505101");
-      expect(contact.textContent).toContain("3446-349774");
+      expect(contact.textContent).toBe("+54 9 3446 36-8052");
       expect(place.textContent).toContain("Primera Junta 1022");
     }
   });

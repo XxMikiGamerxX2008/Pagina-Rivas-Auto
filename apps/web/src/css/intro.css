@@ -44,35 +44,6 @@ html.no-intro #site-intro {
   pointer-events: none;
 }
 
-.intro__hero-logo {
-  position: relative;
-  display: block;
-  /* 2× mask (796 px) shown at 400 px max: always downscaled, never soft. */
-  width: min(36vw, 300px);
-  aspect-ratio: 1 / 1;
-  background: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-}
-
-.intro__hero-logo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 32%,
-    color-mix(in oklab, var(--accent-primary) 70%, #ffffff 30%) 46%,
-    color-mix(in oklab, var(--accent-primary) 35%, #ffffff 65%) 52%,
-    transparent 68%
-  );
-  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  transform: translateX(-135%);
-  opacity: 0;
-  /* First sweep ~0.5 s after load, then once every 15 s. */
-  animation: logo-shine-loop 15s linear 0.55s infinite both;
-  pointer-events: none;
-}
-
 [data-mode="light"] .intro {
   --intro-logo-filter: invert(1);
 }
@@ -99,8 +70,8 @@ html.no-intro #site-intro {
     gap: clamp(0.75rem, 2.5vh, 1.25rem);
   }
 
-  .intro__hero-logo {
-    width: min(58vw, 280px);
+  .brand-logo--intro {
+    font-size: clamp(2rem, 9vw, 2.6rem);
   }
 }
 
@@ -117,11 +88,7 @@ html.no-intro #site-intro {
 
 @media (prefers-reduced-motion: reduce) {
   /* The sweep is decoration: with reduced motion it simply does not run. */
-  .intro__hero-logo::after,
-  .footer-logo::after {
-    animation: none;
-    opacity: 0;
-  }
+
 }
 
 /* ==========================================================================
@@ -138,33 +105,6 @@ html.no-intro #site-intro {
   opacity: 1;
   transition: opacity 0.45s ease;
   pointer-events: auto;
-}
-
-.load-veil__logo {
-  position: relative;
-  width: min(36vw, 240px);
-  aspect-ratio: 1 / 1;
-  background: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-}
-
-/* Destello del logo mientras carga: mismo barrido que el logo de la
-   bienvenida y del footer, pero en ciclo corto para leerse como "cargando". */
-.load-veil__logo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 32%,
-    color-mix(in oklab, var(--accent-primary) 70%, #ffffff 30%) 46%,
-    color-mix(in oklab, var(--accent-primary) 35%, #ffffff 65%) 52%,
-    transparent 68%
-  );
-  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  transform: translateX(-135%);
-  animation: load-veil-shine 1.9s ease-in-out infinite both;
-  pointer-events: none;
 }
 
 @keyframes load-veil-shine {
@@ -191,10 +131,6 @@ html.no-intro #site-intro {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .load-veil__logo {
-    animation: none;
-  }
-
   .load-veil {
     transition: none;
   }

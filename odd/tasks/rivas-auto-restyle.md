@@ -82,3 +82,14 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   cambia las esquinas circulares por esquinas rectas»: banner sin silueta ni
   chip recortado ni pie de foto; Nosotros sobre el negro puro; pastillas de
   specs y contacto con esquinas rectas.
+- L6 (ronda 4, prompt de refactorización). «Eliminar por completo el
+  marco/emblem circular» → logo tipográfico horizontal con dos líneas finas
+  (RIVAS con degradado verde→blanco, AUTO blanco), estático, sin barridos;
+  «Eliminar todos los números de teléfono anteriores» → número único oficial
+  5493446368052 (+54 9 3446 36-8052) en WhatsApp, tel: y pastillas;
+  «Eliminar la franja o diagonal verde neón» de las tarjetas; grilla
+  `auto-fit, minmax(280px, 1fr)` y pastillas envolventes <400px.
+- L7 (decisión de excepción, ronda 4). El menú hamburguesa móvil del prompt no
+  se implementó: la barra fija ya colapsa en mobile con todos los destinos
+  visibles y táctiles (decisión de producto original: «Sin burger ni panel
+  lateral»). Si Rivas pide hamburguesa explícitamente, se abre una tarea.

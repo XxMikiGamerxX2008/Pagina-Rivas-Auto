@@ -174,13 +174,6 @@ button {
   transition: left 0.45s ease, transform 0.45s ease, opacity 0.45s ease, visibility 0.45s;
 }
 
-.site-nav__logo {
-  display: block;
-  width: 34px;
-  height: 34px;
-  background: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-}
-
 /* Sobre la bienvenida la marca espera invisible en el medio de la barra (el
    logo grande es el único que se ve) y la fila de secciones queda como un
    solo grupo centrado, sin hueco reservado. En cuanto la bienvenida sale,
@@ -212,13 +205,10 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 }
 
 @media (max-width: 700px) {
-  /* En pantallas angostas la marca va más chica. El selector baja a
-     `.site-nav .site-nav__logo` a propósito: el bloque de acabados del final
-     de este archivo fija 72px y, con la fila de secciones arrancando a
-     `62px + 0.75rem`, la marca se comía el primer botón. */
-  .site-nav .site-nav__logo {
-    width: 62px;
-    height: 21px;
+  /* En pantallas angostas la marca va más chica: con la fila de secciones
+     arrancando a `62px + 0.75rem`, la marca no se come el primer botón. */
+  .site-nav .brand-logo--nav {
+    font-size: 0.82rem;
   }
 
   /* Menos relleno lateral en la marca: deja aire real antes de "Catálogo". */
@@ -325,9 +315,8 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
     padding-right: 0.25rem;
   }
 
-  .site-nav .site-nav__logo {
-    width: 46px;
-    height: 16px;
+  .site-nav .brand-logo--nav {
+    font-size: 0.72rem;
   }
 
   /* Sobre la bienvenida la marca espera oculta en el medio de la barra, así que
@@ -649,7 +638,7 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 
 .catalog__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
@@ -899,35 +888,6 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
   text-align: center;
 }
 
-.footer-logo {
-  position: relative;
-  display: block;
-  width: clamp(140px, 15vw, 190px);
-  aspect-ratio: 1 / 1;
-  background: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  overflow: hidden;
-}
-
-/* Same 15 s sweep as the welcome mark, so both stay in step. */
-.footer-logo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 32%,
-    color-mix(in oklab, var(--accent-primary) 70%, #ffffff 30%) 46%,
-    color-mix(in oklab, var(--accent-primary) 35%, #ffffff 65%) 52%,
-    transparent 68%
-  );
-  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
-  transform: translateX(-135%);
-  opacity: 0;
-  animation: logo-shine-loop 15s linear 0.55s infinite both;
-  pointer-events: none;
-}
-
 .brand--stacked .brand__sub {
   display: block;
   font-size: clamp(0.62rem, 0.78vw, 0.72rem);
@@ -1097,11 +1057,6 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
   .section__head {
     gap: 0.75rem;
     margin-bottom: 1.25rem;
-  }
-
-  .catalog__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
   }
 
   /* Phones: the filter panel sits above the cards and opens on demand. */
@@ -1285,11 +1240,6 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 .site-nav {
   -webkit-backdrop-filter: blur(16px) saturate(1.12);
   backdrop-filter: blur(16px) saturate(1.12);
-}
-
-.site-nav__logo {
-  width: 72px;
-  height: 25px;
 }
 
 /* Banner: velo de lectura más suave y más corto — la foto gana protagonismo

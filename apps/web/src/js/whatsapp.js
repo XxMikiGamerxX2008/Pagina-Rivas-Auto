@@ -2,7 +2,7 @@
  * Direct WhatsApp contact: no email API, no backend.
  */
 
-export const WHATSAPP_NUMBER = "5493446349774";
+export const WHATSAPP_NUMBER = "5493446368052";
 
 export const DEFAULT_MESSAGE =
   "Hola! Quisiera recibir más información y el precio final de los vehículos que vi en la web de Rivas Auto.";
