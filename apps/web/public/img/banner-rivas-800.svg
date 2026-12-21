@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-label="Showroom Rivas Auto: pared industrial, franja diagonal neón y auto en exhibición">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-label="Fondo del showroom de Rivas Auto: pared industrial con panal hexagonal, franja diagonal neón y piso técnico">
   <defs>
     <pattern id="hexwall" width="36" height="20.8" patternUnits="userSpaceOnUse">
       <g fill="none" stroke="#23272390" stroke-width="2">
@@ -16,10 +16,6 @@
       <stop offset="60%" stop-color="#29C425" stop-opacity="0.04"/>
       <stop offset="100%" stop-color="#29C425" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="reflect" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#29C425" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#29C425" stop-opacity="0"/>
-    </linearGradient>
   </defs>
 
   <!-- Fondo base + pared de panal -->
@@ -51,29 +47,4 @@
   <g>
     <rect x="620" y="-140" width="300" height="1000" fill="#29C425" transform="rotate(-24 770 360)" opacity="0.92"/>
   </g>
-
-  <!-- Auto en exhibición (silueta) -->
-  <g fill="#181c1a" stroke="#31382f" stroke-width="2">
-    <path d="M980 470
-             C 1000 410, 1062 378, 1145 366
-             C 1218 354, 1280 354, 1342 360
-             C 1414 368, 1464 382, 1524 406
-             C 1584 422, 1630 442, 1650 470 Z"/>
-    <path d="M1030 422 C 1082 380, 1155 370, 1238 368 L 1285 410 Z" fill="#0e110f"/>
-  </g>
-  <g fill="#0b0d0b" stroke="#31382f" stroke-width="3">
-    <circle cx="1125" cy="470" r="34"/>
-    <circle cx="1555" cy="470" r="34"/>
-  </g>
-  <g fill="none" stroke="#0e110f" stroke-width="2" opacity="0.9">
-    <circle cx="1125" cy="470" r="18"/>
-    <circle cx="1555" cy="470" r="18"/>
-  </g>
-  <rect x="940" y="474" width="740" height="130" fill="url(#reflect)"/>
-
-  <!-- Chip de marca, esquina inferior -->
-  <g font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-style="italic" font-size="26">
-    <text x="92" y="600"><tspan fill="#29C425">RIVAS</tspan><tspan fill="#FFFFFF">AUTO</tspan></text>
-  </g>
-  <rect x="92" y="612" width="152" height="5" fill="#29C425"/>
 </svg>

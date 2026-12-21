@@ -74,3 +74,11 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   imágenes directamente y se implementó como segunda ronda de specs (S7, S8).
   Las fotos del catálogo son rectangulares (no recortes), así que la franja
   diagonal neón se aplica translúcida por encima de la foto.
+- L5 (ronda 3). «optimizala, quitá el dibujo que hiciste a mano del auto en la
+  sección de 'Encontra tu proximo vehiculo en rivas auto' y deja el fondo,
+  además de quitar la pequeña etiqueta que dice 'salon de exposición de
+  noche'. En la sección de nosotros quitá la foto blurreada de eskina y deja
+  una el fondo negro de la pagina» + «en las especificaciones de los autos
+  cambia las esquinas circulares por esquinas rectas»: banner sin silueta ni
+  chip recortado ni pie de foto; Nosotros sobre el negro puro; pastillas de
+  specs y contacto con esquinas rectas.

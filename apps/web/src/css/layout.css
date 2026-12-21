@@ -1217,21 +1217,8 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-}
-
-.nosotros__bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.nosotros__bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Difuminado + oscurecido para que el texto se lea con contraste AA. */
-  filter: blur(18px) saturate(1.05) brightness(0.6);
-  transform: scale(1.15);
+  /* Sin foto de fondo: el negro de la página sostiene la sección. */
+  background: var(--bg-primary);
 }
 
 .nosotros .container {

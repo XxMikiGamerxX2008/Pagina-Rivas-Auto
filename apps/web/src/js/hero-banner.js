@@ -19,8 +19,9 @@
 const PHOTO = {
   src: "/img/banner-rivas-1600.svg",
   srcNarrow: "/img/banner-rivas-800.svg",
-  alt: "Frente iluminado del salón de Rivas Auto de noche, con el logo de la marca sobre la entrada",
-  caption: "Salón de exposición de noche",
+  // Fondo gráfico del showroom: sin foto real ni pie de foto (decisión de
+  // maqueta Rivas Auto).
+  alt: "Fondo del showroom de Rivas Auto: pared con panal hexagonal y franja diagonal verde de marca",
 };
 
 export function initHeroBanner({ doc }) {
@@ -41,10 +42,7 @@ export function initHeroBanner({ doc }) {
   // Es el LCP de la página: eager y con prioridad alta, nunca diferida.
   img.setAttribute("fetchpriority", "high");
 
-  const caption = doc.createElement("figcaption");
-  caption.textContent = PHOTO.caption;
-
-  figure.append(img, caption);
+  figure.append(img);
   track.append(figure);
 
   // La foto es la misma imagen del fondo estático: cuando el nodo está en el

@@ -1919,11 +1919,12 @@ html[data-at-intro="true"] .whatsapp-float {
   color: var(--accent-primary);
 }
 
-/* Mini-datos como pastilla blanca de especificaciones. */
+/* Mini-datos como pastilla blanca de especificaciones: esquinas rectas,
+   coherentes con el sistema cuadrado del sitio. */
 .vehicle-card .mini-specs {
   background: #ffffff;
   color: #111111;
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.4rem 0.9rem;
   width: fit-content;
   margin-block: 0.55rem;
@@ -1940,7 +1941,7 @@ html[data-at-intro="true"] .whatsapp-float {
   gap: 0.45rem;
   background: #ffffff;
   color: #111111;
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.38rem 0.8rem 0.38rem 0.45rem;
   width: fit-content;
   max-width: 100%;
@@ -1956,7 +1957,6 @@ html[data-at-intro="true"] .whatsapp-float {
   width: 1.7rem;
   height: 1.7rem;
   flex: none;
-  border-radius: 50%;
   background-color: #29c425;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01z'/%3E%3C/svg%3E") center / 62% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01z'/%3E%3C/svg%3E") center / 62% no-repeat;
