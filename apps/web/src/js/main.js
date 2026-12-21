@@ -19,7 +19,6 @@ import { initTilt } from "./tilt.js";
 import { initMap, RIVAS_LOCATION, buildDirectionsLink, buildMapsLink } from "./maps.js";
 
 import { initIntro } from "./intro.js";
-import { initHeroBanner } from "./hero-banner.js";
 import { initLoadVeil } from "./load-veil.js";
 import { LEGAL_SLUGS, legalLabel } from "./legal.js";
 
@@ -179,7 +178,6 @@ function boot() {
   initIntro({ doc, win });
 
   // Banner grande inicial con imágenes ilustrativas.
-  initHeroBanner({ doc, win });
 
   // Fuente única del catálogo: la base de datos. Mientras no llega la
   // respuesta, el catálogo conserva sus skeletons y no hay ningún vehículo de
@@ -361,7 +359,7 @@ function boot() {
   // deslizándose al costado izquierdo y el float aparece. La posición y la
   // visibilidad son CSS puro (layout.css): acá solo se publica el estado
   // (regla 7).
-  const introLogo = doc.querySelector(".brand-logo--intro");
+  const introLogo = doc.querySelector(".intro__title");
   if (introLogo && "IntersectionObserver" in win) {
     const chromeObserver = new win.IntersectionObserver(
       ([entry]) => {

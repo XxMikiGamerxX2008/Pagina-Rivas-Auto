@@ -115,3 +115,11 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   flota encima y oculta su marca mientras el intro está en pantalla. Además
   se repararon los selectores muertos `.intro__hero-logo` en `main.js`
   (IntersectionObserver) y `intro.js` (GSAP), roto desde la ronda 4.
+- L12 (ronda 9, hero fullscreen unificado). La primera vista pasa a ser una
+  sola sección de 100svh con `rivasautos.webp` de fondo: nav transparente
+  con el logo tipográfico siempre visible, título «Encontrá tu próximo
+  vehículo en Rivas Auto» centrado («Rivas Auto» en verde neón), tagline y
+  CTA «VER CATÁLOGO COMPLETO»; la sección showroom independiente y el párrafo
+  de copy se eliminan junto con `hero-banner.js` y su llamada. El observer de
+  `main.js` ahora observa `.intro__title` (marca visible en el nav, float de
+  WhatsApp recién al salir de la primera vista).

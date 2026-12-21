@@ -129,30 +129,14 @@
              in the fixed header above, so they stay on screen when scrolling. -->
         <section class="intro" id="site-intro" aria-label="Bienvenida">
           <div class="intro__stage">
-            <div class="intro__hero">
-              <span class="brand-logo brand-logo--intro" aria-hidden="true"><span class="brand-logo__line"></span><span class="brand-logo__text"><span class="brand-logo__rivas">RIVAS</span><span class="brand-logo__auto">AUTO</span></span><span class="brand-logo__line"></span></span>
-            </div>
+            <!-- Mensaje principal de la primera vista, centrado sobre la foto
+                 del salón; el logo vive en el nav, arriba a la izquierda. -->
+            <h1 class="intro__title" id="showroom-title">
+              Encontrá tu próximo vehículo en <span class="intro__title-mark">Rivas Auto</span>
+            </h1>
 
             <p class="intro__tagline">Usados · 0KM · Consignaciones · Gualeguaychú</p>
-          </div>
-        </section>
 
-        <!-- Banner grande inicial: una sola foto, la nocturna del salón
-             (regla 19), que entra con un fundido de opacidad (S27). El nodo de
-             la foto lo arma src/js/hero-banner.js; si no hay JS, queda el fondo
-             estático del salón y la sección no cambia de altura. -->
-        <section class="showroom" id="inicio" aria-labelledby="showroom-title">
-          <div class="showroom__track" id="hero-banner-track"></div>
-
-          <div class="showroom__inner">
-            <div class="showroom__copy">
-              <p class="section__eyebrow">Concesionaria · Gualeguaychú</p>
-              <h1 id="showroom-title">Encontrá tu próximo vehículo en Rivas Auto</h1>
-              <p>
-                Más de 40 unidades en exhibición permanente, entrega inmediata y financiación en 12,
-                18 y 24 cuotas. Asesoramiento uno a uno con especialistas por familia de producto.
-              </p>
-            </div>
             <a class="btn btn--primary" href="#catalogo">VER CATÁLOGO COMPLETO</a>
           </div>
         </section>

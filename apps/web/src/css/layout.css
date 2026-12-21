@@ -174,31 +174,6 @@ button {
   transition: left 0.45s ease, transform 0.45s ease, opacity 0.45s ease, visibility 0.45s;
 }
 
-/* Sobre la bienvenida la marca espera invisible en el medio de la barra (el
-   logo grande es el único que se ve) y la fila de secciones queda como un
-   solo grupo centrado, sin hueco reservado. En cuanto la bienvenida sale,
-   `opacity`/`visibility` vuelven a la marca y `left` corre al costado
-   izquierdo: entra deslizándose, no aparece de golpe. Aplica en todos los
-   anchos (S25): también en el celular, donde antes la marca se colaba visible
-   al lado del logo grande. */
-html[data-at-intro="true"] .site-nav__brand {
-  left: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* Sin bienvenida (`?intro=0` o reduced-motion) no existe la fase oculta: la
-   marca se ve a la izquierda desde el primer pintado, sin esperar al observer
-   que publica `data-at-intro`. La especificidad de este selector le gana a la
-   regla de arriba, así que alcanza con devolver el estado visible. */
-html.no-intro[data-at-intro="true"] .site-nav__brand {
-  left: clamp(0.75rem, 2vw, 1.5rem);
-  transform: translateY(-50%);
-  opacity: 1;
-  visibility: visible;
-}
-
 .site-nav__brand:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
@@ -1378,4 +1353,14 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 
 html[data-at-intro="false"] .site-nav {
   background-image: var(--hex-pattern);
+}
+
+/* Primera vista: el nav flota transparente sobre la foto del salón; al pasar
+   la bienvenida recupera su fondo oscuro con panal. */
+html[data-at-intro="true"] .site-nav {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
