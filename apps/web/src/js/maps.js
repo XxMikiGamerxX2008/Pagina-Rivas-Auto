@@ -8,11 +8,11 @@
 
 export const MAP_FALLBACK_NOTE = "El mapa interactivo no está disponible ahora. Usá el enlace de abajo.";
 
-export const ESKINA_LOCATION = {
-  label: "Concesionaria Eskina",
-  address: "25 de Mayo 1370, Gualeguaychú, Entre Ríos, Argentina",
-  lat: -33.00984,
-  lng: -58.52526,
+export const RIVAS_LOCATION = {
+  label: "Concesionaria Rivas Auto",
+  address: "Primera Junta 1022, Gualeguaychú, Entre Ríos, Argentina",
+  lat: -32.993329,
+  lng: -58.521745,
   zoom: 16,
 };
 
@@ -40,7 +40,7 @@ function showFallback({ canvas, fallback, note, message = MAP_FALLBACK_NOTE }) {
   if (note) note.textContent = message;
 }
 
-export async function initMap({ doc = document, win = window, location = ESKINA_LOCATION } = {}) {
+export async function initMap({ doc = document, win = window, location = RIVAS_LOCATION } = {}) {
   const canvas = doc.getElementById("map-canvas");
   const fallback = doc.getElementById("map-fallback");
   const note = doc.getElementById("map-note");

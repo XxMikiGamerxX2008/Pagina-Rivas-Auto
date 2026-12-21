@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-label="Salón de Rivas Auto de noche con acentos verdes">
+  <defs>
+    <pattern id="carbon" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#0a0b0a"/>
+      <rect width="12" height="12" fill="#141815"/>
+      <rect x="12" y="12" width="12" height="12" fill="#141815"/>
+      <rect x="2" y="2" width="8" height="8" fill="#1d221e"/>
+      <rect x="14" y="14" width="8" height="8" fill="#1d221e"/>
+    </pattern>
+    <radialGradient id="glow" cx="62%" cy="10%" r="80%">
+      <stop offset="0%" stop-color="#00b34a" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#00b34a" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#00b34a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="reflect" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00b34a" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#00b34a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="640" fill="url(#carbon)"/>
+  <rect width="1600" height="640" fill="url(#glow)"/>
+
+  <!-- Neon showroom lines -->
+  <g stroke="#00b34a" stroke-width="3" opacity="0.85">
+    <line x1="0" y1="430" x2="1600" y2="430" opacity="0.9"/>
+    <line x1="1180" y1="150" x2="1180" y2="430" opacity="0.3"/>
+    <line x1="1560" y1="150" x2="1560" y2="430" opacity="0.3"/>
+  </g>
+
+  <!-- Car silhouette on the right, clear of the page headline on the left -->
+  <g fill="#1a1f1c" stroke="#2c332e" stroke-width="2">
+    <path d="M 900 430
+             C 920 372, 980 340, 1060 328
+             C 1130 316, 1190 316, 1250 322
+             C 1320 328, 1370 342, 1430 366
+             C 1490 382, 1540 400, 1560 430 Z"/>
+    <path d="M 950 384 C 1000 344, 1070 334, 1150 332 L 1195 372 Z" fill="#0f120f"/>
+  </g>
+  <!-- Wheels -->
+  <g fill="#0b0d0b" stroke="#2c332e" stroke-width="3">
+    <circle cx="1040" cy="430" r="34"/>
+    <circle cx="1470" cy="430" r="34"/>
+  </g>
+  <g fill="none" stroke="#00b34a" stroke-width="2" opacity="0.6">
+    <circle cx="1040" cy="430" r="18"/>
+    <circle cx="1470" cy="430" r="18"/>
+  </g>
+
+  <!-- Reflection -->
+  <rect x="860" y="434" width="740" height="130" fill="url(#reflect)"/>
+
+  <!-- Small brand chip, low corner, keeps clear of the hero copy -->
+  <g font-family="'Arial', sans-serif" fill="#f4f7f5">
+    <text x="1560" y="608" text-anchor="end" font-size="22" font-weight="700" letter-spacing="14" opacity="0.8">RIVAS AUTO</text>
+  </g>
+  <rect x="1382" y="616" width="178" height="4" fill="#00b34a"/>
+</svg>

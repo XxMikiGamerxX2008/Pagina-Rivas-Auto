@@ -16,7 +16,7 @@
  */
 
 /** Aviso en el documento de que el velo empezó a correrse. */
-export const VEIL_DONE_EVENT = "eskina:veil-done";
+export const VEIL_DONE_EVENT = "rivas:veil-done";
 /** Marca en `<html>` para quien arranque después del aviso. */
 const VEIL_DONE_ATTR = "data-load-veil";
 

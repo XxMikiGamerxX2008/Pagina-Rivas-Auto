@@ -1,6 +1,6 @@
 import { buildWhatsAppLink, consultMessage } from "./whatsapp.js";
 
-const NAME_KEY = "eskina:contact-name";
+const NAME_KEY = "rivas:contact-name";
 const GENERAL_LABEL = "Consulta general";
 
 function safeStorage(win) {

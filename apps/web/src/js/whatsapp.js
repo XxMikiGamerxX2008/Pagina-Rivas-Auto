@@ -2,10 +2,10 @@
  * Direct WhatsApp contact: no email API, no backend.
  */
 
-export const WHATSAPP_NUMBER = "5493446368052";
+export const WHATSAPP_NUMBER = "5493446349774";
 
 export const DEFAULT_MESSAGE =
-  "Hola! Quisiera recibir más información y el precio final de los vehículos que vi en la web de Eskina.";
+  "Hola! Quisiera recibir más información y el precio final de los vehículos que vi en la web de Rivas Auto.";
 
 export function buildWhatsAppLink(message = DEFAULT_MESSAGE, phone = WHATSAPP_NUMBER) {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
@@ -19,7 +19,7 @@ export function consultMessage({ name = "", model = "", payment = "", paymentDet
   const clean = String(name).trim();
   if (!clean) return DEFAULT_MESSAGE;
 
-  const interest = String(model ?? "").trim() || "el catálogo de Eskina";
+  const interest = String(model ?? "").trim() || "el catálogo de Rivas Auto";
   const method = String(payment ?? "").trim();
   const detail = String(paymentDetail ?? "").trim();
 

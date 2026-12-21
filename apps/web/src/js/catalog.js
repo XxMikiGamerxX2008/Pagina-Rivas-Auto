@@ -497,7 +497,7 @@ function createFinancingCarousel(doc, { reduceMotion = false } = {}) {
   // Mismo CTA de siempre: el diálogo de contacto escucha `data-contact-whatsapp`.
   const cta = doc.createElement("a");
   cta.className = "btn btn--ghost";
-  cta.setAttribute("href", "https://wa.me/5493446368052");
+  cta.setAttribute("href", "https://wa.me/5493446349774");
   cta.setAttribute("target", "_blank");
   cta.setAttribute("rel", "noopener");
   cta.dataset.contactWhatsapp = "";

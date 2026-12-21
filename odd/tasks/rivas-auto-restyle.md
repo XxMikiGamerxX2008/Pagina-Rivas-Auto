@@ -1,0 +1,58 @@
+# Rivas Auto — restyling dark aero del sitio (maqueta base Eskina)
+
+Adaptación de la maqueta del sitio de Eskina (`apps/web`) a la identidad de
+Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
+`XxMikiGamerxX2008/Pagina-Rivas-Auto`.
+
+## Specs
+
+- **S1.** «quiero cambiar la estetica de la pagina para que se adapte a esta
+  concesionaria. Es para Rivas Auto, el instagram es "rivas_auto" en instagram»
+  — la marca del sitio pasa a ser **RIVAS AUTO** (nombre, logo, meta, OG).
+- **S2.** «la estetica que es algo así como dark aero con texturas de fibra de
+  carbono negro en algunas imagenes y demás» — look oscuro tipo aero/garage,
+  con textura de fibra de carbono negro aplicada por CSS en hero, footer y
+  superficies destacadas.
+- **S3.** «Colores predominantes negro y verde» — paleta negra dominante con
+  acento verde de marca; el modo oscuro es el default del sitio.
+- **S4.** «toma de referencia imagenes de stock e ilustrativas de
+  concesionarias» — imágenes ilustrativas (hero/banners) de ambiente
+  concesionaria/tuning, libres de usar; las fotos reales del stock quedan
+  como placeholders del catálogo.
+- **S5.** Datos de contacto según el IG `@rivas_auto`: Usados, 0KM y
+  consignaciones; teléfonos 3446 349774 y 3446 505101; dirección Primera Junta
+  1022, Gualeguaychú, Entre Ríos.
+- **S6.** Base del trabajo: commit `f027917` de
+  `equipo-dnlabs/Pagina-Concesionaria` (main de Eskina), historial propio en el
+  repo nuevo.
+
+## Tasks
+
+- T1 (S2, S3) — variables.css: acento verde, superficies negro carbón, textura
+  de fibra de carbono como token CSS.
+- T2 (S1, S3) — index.html + theme-switcher: acento `green`, modo `dark`
+  default, título y metas RIVAS AUTO; tests de tema actualizados.
+- T3 (S1, S5) — rebranding de cadenas: Eskina → Rivas Auto en JS/CSS;
+  contacto, teléfonos y dirección.
+- T4 (S2) — logo SVG de Rivas Auto con acabado metal/carbono + favicon.
+- T5 (S2, S4) — hero y secciones con textura carbono; imágenes de ambiente
+  ilustrativas.
+- T6 (all) — verificación visual en el navegador, suite de tests, commit y push.
+
+## Log
+
+- L1. «pefeto caballedo, mirá yo tengo que hoy mostrarle una pagina a una
+  concesionaria parecida, y quiero cambiar la estetica de la pagina para que
+  se adapte a esta concesionaria. Es para Rivas Auto, el instagram es
+  "rivas_auto" en instagram, fijate la estetica que es algo así como dark aero
+  con texturas de fibra de carbono negro en algunas imagenes y demás, toma de
+  maqueta la pagina de Eskina, crea un repo en mi cuenta de github y edita la
+  pagina de Eskina para que se vea como la de rivas auto. Colores
+  predominantes negro y verde, toma de referencia imagenes de stock e
+  ilustrativas de concesionarias»
+- L2. El sitio de Eskina ya trae un sistema de tokens `[data-accent]` /
+  `[data-mode]`; el acento estaba bloqueado a azul por decisión de producto
+  (S5 de Eskina) con tests que lo fijan. En este fork se reemplaza por verde.
+- L3. Datos verificados: Rivas Auto, Primera Junta 1022, Gualeguaychú;
+  teléfonos del IG bio 3446 349774 / 3446 505101; multimarca, usados, 0KM y
+  consignaciones.

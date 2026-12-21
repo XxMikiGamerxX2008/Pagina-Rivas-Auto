@@ -159,7 +159,7 @@ button {
 
 /* Marca pequeña de la barra: el botón de vuelta al inicio. Vive en el
    costado izquierdo y aparece recién cuando la bienvenida salió de pantalla
-   —sobre la bienvenida el único logo de Eskina es el grande (regla 7)—.
+   —sobre la bienvenida el único logo de Rivas Auto es el grande (regla 7)—.
    Mientras espera oculta se queda en el medio de la barra, así al pasar la
    bienvenida entra deslizándose hacia la izquierda (misma señal
    `data-at-intro`). */
@@ -180,8 +180,8 @@ button {
   height: 28px;
   background-image: var(--logo-metal);
   background-color: transparent;
-  -webkit-mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
-  mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
+  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
 }
 
 /* Sobre la bienvenida la marca espera invisible en el medio de la barra (el
@@ -417,7 +417,7 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
   /* Foto nocturna del salón (S1): fondo estático sin JS. La foto es 2.67:1 y
      la franja de escritorio todavía más apaisada, así que el encuadre sube
      para no cortar el letrero iluminado de arriba a la derecha (S4). */
-  background-image: url("/img/banner-eskina-noche-1600.webp");
+  background-image: url("/img/banner-rivas-1600.svg");
   background-size: cover;
   background-position: 50% 22%;
   border-bottom: 1px solid var(--line);
@@ -870,8 +870,9 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 /* --- Footer -------------------------------------------------------------- */
 
 .site-footer {
-  /* Dealer footer: ancla negra de marca, en ambos modos (e2e la vigila). */
-  background: #0d0d0d;
+  /* Dealer footer: ancla negra de marca con trama de carbono, ambos modos. */
+  background-color: #0a0b0a;
+  background-image: var(--carbon-pattern);
   color: #f2f2f2;
   padding-bottom: 1rem;
   position: relative;
@@ -908,8 +909,8 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
   aspect-ratio: 300 / 97;
   background-image: var(--logo-metal-invert);
   background-color: transparent;
-  -webkit-mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
-  mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
+  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
   overflow: hidden;
 }
 
@@ -925,8 +926,8 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
     color-mix(in oklab, var(--accent-primary) 35%, #ffffff 65%) 52%,
     transparent 68%
   );
-  -webkit-mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
-  mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
+  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
   transform: translateX(-135%);
   opacity: 0;
   animation: logo-shine-loop 15s linear 0.55s infinite both;
@@ -1179,7 +1180,7 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 /* Phones get the 800px hero: half the bytes for the same look. */
 @media (max-width: 720px) {
   .showroom {
-    background-image: url("/img/banner-eskina-noche-800.webp");
+    background-image: url("/img/banner-rivas-800.svg");
     /* S24: el copy se apoya abajo, no centrado. En el celular el ancho lo
        ocupa todo el texto, así que el titular quedaba justo sobre el letrero
        iluminado (la franja 11,5%–30% de la foto). Anclado abajo, el letrero
@@ -1191,7 +1192,7 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
        iluminado y el título y el botón entren completos. */
     min-height: clamp(340px, 104vw, 460px);
     /* La foto es 2.67:1: en una franja casi cuadrada se recorta a los costados,
-       así que el encuadre se corre al letrero ESKINA (x ≈ 0.54–0.80), incluso
+       así que el encuadre se corre al letrero RIVAS AUTO (x ≈ 0.54–0.80), incluso
        en el celular más angosto (320 px, ventana visible ≈ 29% del ancho). */
     background-position: 74% center;
   }
@@ -1215,7 +1216,7 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 }
 
 /* ==========================================================================
-   Nosotros: fondo difuminado con la entrada real de Eskina + tipografía
+   Nosotros: fondo difuminado con la entrada real de Rivas Auto + tipografía
    ========================================================================== */
 
 .nosotros {
@@ -1326,7 +1327,7 @@ html.no-intro[data-at-intro="true"] .site-nav__brand {
 
 /* En el celular el copy ocupa todo el ancho, así que el velo de lectura deja
    de ser diagonal y oscurece de abajo hacia arriba: el título y el párrafo se
-   leen sobre el salón iluminado y el letrero ESKINA de arriba queda atenuado,
+   leen sobre el salón iluminado y el letrero RIVAS AUTO de arriba queda atenuado,
    sin desaparecer (S9). */
 @media (max-width: 720px) {
   .showroom::before {

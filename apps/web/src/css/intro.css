@@ -52,8 +52,8 @@ html.no-intro #site-intro {
   aspect-ratio: 398 / 135;
   background-image: var(--logo-metal);
   background-color: transparent;
-  -webkit-mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
-  mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
+  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
 }
 
 .intro__hero-logo::after {
@@ -67,8 +67,8 @@ html.no-intro #site-intro {
     color-mix(in oklab, var(--accent-primary) 35%, #ffffff 65%) 52%,
     transparent 68%
   );
-  -webkit-mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
-  mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
+  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
   transform: translateX(-135%);
   opacity: 0;
   /* First sweep ~0.5 s after load, then once every 15 s. */
@@ -149,8 +149,8 @@ html.no-intro #site-intro {
   aspect-ratio: 398 / 135;
   background-image: var(--logo-metal);
   background-color: transparent;
-  -webkit-mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
-  mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
+  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
 }
 
 /* Destello del logo mientras carga: mismo barrido que el logo de la
@@ -166,8 +166,8 @@ html.no-intro #site-intro {
     color-mix(in oklab, var(--accent-primary) 35%, #ffffff 65%) 52%,
     transparent 68%
   );
-  -webkit-mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
-  mask: url("/img/ig/eskina-logo-pro@2x.webp") center / contain no-repeat;
+  -webkit-mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
+  mask: url("/img/ig/rivas-logo.svg") center / contain no-repeat;
   transform: translateX(-135%);
   animation: load-veil-shine 1.9s ease-in-out infinite both;
   pointer-events: none;

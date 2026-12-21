@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270" role="img" aria-label="Rivas Auto">
+  <!-- RIVAS AUTO wordmark: alpha mask + metal/brand sweep in CSS. -->
+  <g fill="#ffffff" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif">
+    <text x="8" y="150" font-size="100" font-weight="900" letter-spacing="4" font-style="italic">RIVAS</text>
+    <text x="470" y="150" font-size="100" font-weight="900" letter-spacing="2" font-style="italic" opacity="0.92">AUTO</text>
+  </g>
+  <text x="14" y="212" font-size="30" font-weight="700" letter-spacing="20"
+        font-family="'Arial', sans-serif" fill="#ffffff">CONCESIONARIA</text>
+  <rect x="8" y="236" width="290" height="10" fill="#00b34a"/>
+  <rect x="306" y="236" width="586" height="10" fill="#ffffff" opacity="0.25"/>
+</svg>

@@ -10,35 +10,47 @@
 }
 
 /* ==========================================================================
-   Eskina — design tokens
-   Dos ejes, pero el acento está fijo en azul (S5):
-     [data-accent="blue"]           → color de marca
+   Rivas Auto — design tokens
+   Dos ejes, pero el acento está fijo en verde de marca:
+     [data-accent="green"]          → color de marca
      [data-mode="dark|light"]       → superficies y texto
-   Dealer palette: flat surfaces, near-black chrome, one accent, no glass.
+   Dark aero: superficies negras carbón, acento verde, textura de fibra de
+   carbono para hero, footer y superficies destacadas.
    ========================================================================== */
 
-[data-accent="blue"] {
-  --accent-primary: #0b3d91;
-  --accent-contrast: #ffffff;
+/* Woven carbon fiber weave, black on black. Pure CSS/SVG: no binary asset,
+   tiles at any size, and works over both mode palettes. */
+:root {
+  --carbon-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%230a0b0a'/%3E%3Crect x='0' y='0' width='6' height='6' fill='%23141815'/%3E%3Crect x='6' y='6' width='6' height='6' fill='%23141815'/%3E%3Crect x='1' y='1' width='4' height='4' fill='%231d221e'/%3E%3Crect x='7' y='7' width='4' height='4' fill='%231d221e'/%3E%3C/svg%3E");
+  --carbon-glow: radial-gradient(
+    120% 90% at 50% 0%,
+    color-mix(in oklab, var(--accent-primary) 18%, transparent) 0%,
+    transparent 60%
+  );
+}
+
+[data-accent="green"] {
+  --accent-primary: #00b34a;
+  --accent-contrast: #041007;
   /* Readable tint for accent text on the black footer. */
-  --footer-brand: #718fbf;
-  --header-bg: #0b3d91;
+  --footer-brand: #4ecb7d;
+  --header-bg: #0a0b0a;
   --header-fg: #ffffff;
-  --header-muted: color-mix(in oklab, #ffffff 80%, #0b3d91);
-  --header-line: color-mix(in oklab, #ffffff 28%, transparent);
-  --header-hover: color-mix(in oklab, #ffffff 16%, transparent);
-  --header-logo-filter: invert(1);
+  --header-muted: color-mix(in oklab, #ffffff 78%, #0a0b0a);
+  --header-line: color-mix(in oklab, #ffffff 24%, transparent);
+  --header-hover: color-mix(in oklab, var(--accent-primary) 30%, transparent);
+  --header-logo-filter: none;
 }
 
 /* Paletas red/gold: retiradas del sitio (S5). Se conservan como registro
    histórico en odd/ y ya no tienen reglas vivas que las referencien. */
 
 [data-mode="dark"] {
-  --bg-primary: #1e1e20;
-  --bg-secondary: #29292b;
-  --text-main: #f5f5f5;
-  --text-muted: #a6a6a6;
-  --border-color: #454547;
+  --bg-primary: #0b0d0c;
+  --bg-secondary: #131715;
+  --text-main: #f2f5f3;
+  --text-muted: #9aa39d;
+  --border-color: #262b27;
   --accent-ink: color-mix(in oklab, var(--accent-primary) 52%, #ffffff 48%);
   --accent-soft: color-mix(in oklab, var(--accent-primary) 16%, #1b1b1b 84%);
   --surface: var(--bg-secondary);
@@ -51,6 +63,8 @@
   --wa-fg: #05230f;
   --wa-ring: #1da851;
   --wa-shadow: 0 16px 32px -18px rgb(0 0 0 / 0.75);
+  /* Dark aero: carbon weave under the whole dark canvas. */
+  background-image: var(--carbon-pattern);
   --nav-hover: var(--accent-ink);
   color-scheme: dark;
 }

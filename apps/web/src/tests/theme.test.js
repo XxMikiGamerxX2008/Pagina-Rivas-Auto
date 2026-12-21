@@ -94,33 +94,34 @@ function createWin({ storage = createStorage(), prefersDark = false } = {}) {
 }
 
 describe("theme catalog", () => {
-  it("exposes the single blue accent and two modes", () => {
-    expect(ACCENTS.map((item) => item.id)).toEqual(["blue"]);
+  it("exposes the single green accent and two modes", () => {
+    expect(ACCENTS.map((item) => item.id)).toEqual(["green"]);
     expect(MODES.map((item) => item.id)).toEqual(["dark", "light"]);
   });
 
   it("validates unknown values", () => {
-    expect(isValidAccent("blue")).toBe(true);
+    expect(isValidAccent("green")).toBe(true);
+    expect(isValidAccent("blue")).toBe(false);
     expect(isValidAccent("gold")).toBe(false);
-    expect(isValidAccent("purple")).toBe(false);
     expect(isValidMode("light")).toBe(true);
     expect(isValidMode("sepia")).toBe(false);
   });
 
-  it("without a stored choice the mode follows the system", () => {
-    expect(resolveMode(null, false)).toBe("light");
+  it("without a stored choice the mode falls back to dark", () => {
+    expect(DEFAULT_MODE).toBe("dark");
+    expect(resolveMode(null, false)).toBe("dark");
     expect(resolveMode(null, true)).toBe("dark");
-    // Una elección manual siempre gana sobre el sistema.
+    // Una elección manual siempre gana sobre el default.
     expect(resolveMode("light", true)).toBe("light");
     expect(resolveMode("dark", false)).toBe("dark");
   });
 });
 
 describe("locked accent", () => {
-  it("resolves to blue whatever the stored value is", () => {
-    expect(DEFAULT_ACCENT).toBe("blue");
-    for (const stored of [null, "", "nope", "red", "gold", "blue"]) {
-      expect(resolveAccent(stored)).toBe("blue");
+  it("resolves to green whatever the stored value is", () => {
+    expect(DEFAULT_ACCENT).toBe("green");
+    for (const stored of [null, "", "nope", "red", "gold", "green"]) {
+      expect(resolveAccent(stored)).toBe("green");
     }
   });
 
@@ -128,9 +129,9 @@ describe("locked accent", () => {
     for (const accent of ["red", "gold", "blue", "ultraviolet", null]) {
       const root = createRoot();
       applyTheme(root, { mode: "light" });
-      expect(root.getAttribute("data-accent")).toBe("blue");
+      expect(root.getAttribute("data-accent")).toBe("green");
       // El valor entrante no tiene efecto: el acento no se puede elegir.
-      expect(resolveAccent(accent)).toBe("blue");
+      expect(resolveAccent(accent)).toBe("green");
     }
   });
 
@@ -139,8 +140,8 @@ describe("locked accent", () => {
     const doc = createDoc();
     const win = createWin({ storage });
 
-    expect(initThemeSwitcher(doc, win)).toEqual({ accent: "blue", mode: "light" });
-    expect(doc.documentElement.getAttribute("data-accent")).toBe("blue");
+    expect(initThemeSwitcher(doc, win)).toEqual({ accent: "green", mode: "dark" });
+    expect(doc.documentElement.getAttribute("data-accent")).toBe("green");
     expect(storage.getItem(ACCENT_KEY)).toBe("red");
   });
 
@@ -150,7 +151,7 @@ describe("locked accent", () => {
     applyTheme(root, { mode: "dark" });
 
     expect(switchMode({ root, storage }, "light")).toBe("light");
-    expect(root.getAttribute("data-accent")).toBe("blue");
+    expect(root.getAttribute("data-accent")).toBe("green");
     expect(root.getAttribute("data-mode")).toBe("light");
     expect(storage.getItem(ACCENT_KEY)).toBe("red");
   });
@@ -164,26 +165,27 @@ describe("initThemeSwitcher", () => {
     const win = createWin({ storage });
 
     initThemeSwitcher(doc, win);
-    expect(doc.documentElement.getAttribute("data-mode")).toBe("light");
+    // Sin elección guardada el default es dark (look Rivas Auto).
+    expect(doc.documentElement.getAttribute("data-mode")).toBe("dark");
     expect(toggle.listeners).toHaveLength(1);
-    expect(toggle.attributes["aria-pressed"]).toBe("true");
+    expect(toggle.attributes["aria-pressed"]).toBe("false");
 
     toggle.click();
 
-    expect(doc.documentElement.getAttribute("data-mode")).toBe("dark");
-    expect(doc.documentElement.getAttribute("data-accent")).toBe("blue");
-    expect(storage.getItem(MODE_KEY)).toBe("dark");
-    expect(toggle.attributes["aria-pressed"]).toBe("false");
+    expect(doc.documentElement.getAttribute("data-mode")).toBe("light");
+    expect(doc.documentElement.getAttribute("data-accent")).toBe("green");
+    expect(storage.getItem(MODE_KEY)).toBe("light");
+    expect(toggle.attributes["aria-pressed"]).toBe("true");
     expect(doc.dispatched).toHaveLength(1);
     expect(doc.dispatched[0].type).toBe("ms:modechange");
-    expect(doc.dispatched[0].detail).toEqual({ mode: "dark" });
+    expect(doc.dispatched[0].detail).toEqual({ mode: "light" });
   });
 
-  it("still follows the system preference for the mode", () => {
+  it("falls back to dark even when the system prefers light", () => {
     const doc = createDoc();
-    const initial = initThemeSwitcher(doc, createWin({ prefersDark: true }));
+    const initial = initThemeSwitcher(doc, createWin({ prefersDark: false }));
 
-    expect(initial).toEqual({ accent: "blue", mode: "dark" });
+    expect(initial).toEqual({ accent: "green", mode: "dark" });
     expect(doc.documentElement.getAttribute("data-mode")).toBe("dark");
   });
 });
@@ -191,9 +193,13 @@ describe("initThemeSwitcher", () => {
 describe("applyTheme", () => {
   it("writes both axes on the root element", () => {
     const root = createRoot();
-    expect(applyTheme(root, { mode: "light" })).toEqual({ accent: "blue", mode: "light" });
-    expect(root.getAttribute("data-accent")).toBe("blue");
+    expect(applyTheme(root, { mode: "light" })).toEqual({ accent: "green", mode: "light" });
+    expect(root.getAttribute("data-accent")).toBe("green");
     expect(root.getAttribute("data-mode")).toBe("light");
+
+    const darkRoot = createRoot();
+    expect(applyTheme(darkRoot, {})).toEqual({ accent: "green", mode: "dark" });
+    expect(darkRoot.getAttribute("data-mode")).toBe("dark");
   });
 
   it("never applies invalid axes", () => {
@@ -210,7 +216,7 @@ describe("applyTheme", () => {
       const applied = applyTheme(root, { mode: mode.id });
       combos.push(`${applied.accent}/${applied.mode}`);
     }
-    expect(new Set(combos)).toEqual(new Set(["blue/dark", "blue/light"]));
+    expect(new Set(combos)).toEqual(new Set(["green/dark", "green/light"]));
   });
 
   it("degrades gracefully when storage throws", () => {
@@ -225,9 +231,9 @@ describe("applyTheme", () => {
     };
 
     expect(readStored(broken, ACCENT_KEY)).toBeNull();
-    expect(saveStored(broken, ACCENT_KEY, "blue")).toBe(false);
+    expect(saveStored(broken, ACCENT_KEY, "green")).toBe(false);
     expect(switchMode({ root, storage: broken }, "dark")).toBe("dark");
-    expect(root.getAttribute("data-accent")).toBe("blue");
+    expect(root.getAttribute("data-accent")).toBe("green");
     expect(root.getAttribute("data-mode")).toBe("dark");
   });
 });

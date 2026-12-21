@@ -1,25 +1,25 @@
 /**
- * Theme system: a single accent locked to blue × 2 modes (dark / light).
+ * Theme system: a single accent locked to green × 2 modes (dark / light).
  *
- * Accent  -> [data-accent] on <html>, always "blue" by product decision (S5:
- *            "sacar la opcion entre colores, solo dejarlo en azul"). Las paletas
- *            red/gold se retiraron de `variables.css` y no hay selector en el
- *            DOM. Un `ms-accent` viejo en el navegador se ignora, no se borra.
+ * Accent  -> [data-accent] on <html>, always "green": Rivas Auto brand color
+ *            (negro + verde, dark aero). Un `ms-accent` viejo en el navegador
+ *            se ignora, no se borra.
  * Mode    -> [data-mode]  on <html>, persisted independently in `ms-mode`.
+ *            El modo default es dark: la marca se muestra sobre negro.
  *
  * Pure functions receive `root` / `storage` so they are testable without a DOM.
  */
 
-export const ACCENTS = [{ id: "blue", label: "Azul Corporativo" }];
+export const ACCENTS = [{ id: "green", label: "Verde Rivas" }];
 
 export const MODES = [
   { id: "dark", label: "Oscuro" },
   { id: "light", label: "Claro" },
 ];
 
-export const LOCKED_ACCENT = "blue";
+export const LOCKED_ACCENT = "green";
 export const DEFAULT_ACCENT = LOCKED_ACCENT;
-export const DEFAULT_MODE = "light";
+export const DEFAULT_MODE = "dark";
 export const ACCENT_KEY = "ms-accent";
 export const MODE_KEY = "ms-mode";
 export const ACCENT_ATTR = "data-accent";
@@ -33,18 +33,18 @@ export function isValidMode(id) {
   return MODES.some((item) => item.id === id);
 }
 
-/** El acento está fijo en azul: el valor guardado se ignora, no se borra. */
+/** El acento está fijo en verde: el valor guardado se ignora, no se borra. */
 export function resolveAccent(_stored) {
   return LOCKED_ACCENT;
 }
 
 /**
- * El modo por defecto sigue al sistema: sin elección guardada gana
- * prefers-color-scheme. Una elección manual (guardada) siempre gana.
+ * El modo default es dark (look Rivas Auto: negro + verde). Una elección
+ * manual (guardada) siempre gana; sin elección guardada se cae a dark.
  */
-export function resolveMode(stored, systemPrefersDark = false) {
+export function resolveMode(stored, _systemPrefersDark = false) {
   if (isValidMode(stored)) return stored;
-  return systemPrefersDark ? "dark" : DEFAULT_MODE;
+  return DEFAULT_MODE;
 }
 
 export function readStored(storage, key) {

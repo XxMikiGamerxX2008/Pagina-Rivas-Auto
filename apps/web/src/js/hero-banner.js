@@ -17,9 +17,9 @@
  * estático del salón de `layout.css`.
  */
 const PHOTO = {
-  src: "/img/banner-eskina-noche-1600.webp",
-  srcNarrow: "/img/banner-eskina-noche-800.webp",
-  alt: "Frente iluminado del salón de Eskina de noche, con el logo de la marca sobre la entrada",
+  src: "/img/banner-rivas-1600.svg",
+  srcNarrow: "/img/banner-rivas-800.svg",
+  alt: "Frente iluminado del salón de Rivas Auto de noche, con el logo de la marca sobre la entrada",
   caption: "Salón de exposición de noche",
 };
 

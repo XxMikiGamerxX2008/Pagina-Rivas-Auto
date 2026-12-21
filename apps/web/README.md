@@ -1,10 +1,10 @@
-# Concesionaria Eskina — sitio web (`apps/web`)
+# Concesionaria Rivas Auto — sitio web (`apps/web`)
 
 > Este README describe **solo el sitio público**. El panel de stock vive en `apps/admin/` y la
 > documentación compartida en `docs/`. Para el índice general del repositorio, ver
 > [`README.md`](../../README.md).
 
-Sitio estático de **Concesionaria Eskina**, concesionaria de **autos** en Gualeguaychú, Entre Ríos
+Sitio estático de **Concesionaria Rivas Auto**, concesionaria de **autos** en Gualeguaychú, Entre Ríos
 (25 de Mayo 1370). Publica el catálogo con fichas técnicas, un mapa interactivo y un único canal de
 contacto directo: WhatsApp.
 
@@ -234,11 +234,11 @@ Las originales no se sirven: viven en `assets-src/` y `npm run images` las convi
 | Ficha técnica | `img/ig/stock/<slug>-1200.webp` | 1200 px |
 | Silueta de respaldo | `img/silueta-auto.webp` | 800 px |
 | Fondo del salón | `img/showroom-1200.webp` y `-800.webp` | 1200 / 800 px |
-| Logo (máscara CSS) | `img/ig/eskina-logo-pro@2x.webp` | 796 px |
+| Logo (máscara CSS) | `img/ig/rivas-logo-pro@2x.webp` | 796 px |
 | Icono de pestaña | `favicon.svg` | vectorial |
 
 El icono de la pestaña es un **SVG vectorial** trazado desde el lockup del cliente
-(`assets-src/icono-eskina-super-pro.svg`): sin fondo, solo se pinta la marca, y el `fill` sigue
+(`assets-src/icono-rivas-super-pro.svg`): sin fondo, solo se pinta la marca, y el `fill` sigue
 `prefers-color-scheme` para leerse igual en una barra de pestañas clara y en una oscura. Al ser
 vectorial no se pixela a ningún tamaño. Se publica en `public/` con `npm run images`.
 
@@ -261,7 +261,7 @@ Vehículo de interés: Ford Territory
 Hola! Quisiera recibir más información y el precio final.
 ```
 
-El nombre se recuerda en `localStorage` (`eskina:contact-name`). El número está en
+El nombre se recuerda en `localStorage` (`rivas:contact-name`). El número está en
 `src/js/whatsapp.js` (`WHATSAPP_NUMBER`). El botón flotante se oculta solo sobre la bienvenida,
 mientras el logo grande está en pantalla; en el footer sigue visible. La vuelta al inicio vive en
 la barra fija (logo pequeño a la izquierda) y en el footer: no hay burger, panel lateral ni
@@ -291,7 +291,7 @@ Dos ejes independientes sobre `<html>`, persistidos en `localStorage`:
 Colores, tipografías, radios y duraciones salen de tokens en `src/css/variables.css`. Ningún
 componente repite un hex. El borde de las tarjetas sale de `--card-border-radius`.
 
-El logo de Eskina tiene un destello metálico que recorre la marca y se repite cada 15 segundos, tanto
+El logo de Rivas Auto tiene un destello metálico que recorre la marca y se repite cada 15 segundos, tanto
 en la bienvenida como en el footer (se desactiva con `prefers-reduced-motion`).
 
 El conmutador de modo es un **botón chico a la derecha de la barra fija** (`.nav-mode`), con el ícono
@@ -300,7 +300,7 @@ del modo activo (luna en oscuro, sol en claro). El modo por defecto sigue al sis
 `localStorage` (`ms-mode`). El dock inferior muestra las tres paletas de acento como swatches
 circulares.
 
-Al entrar, un **velo de carga** (`#load-veil`, `src/js/load-veil.js`) muestra el logo de Eskina
+Al entrar, un **velo de carga** (`#load-veil`, `src/js/load-veil.js`) muestra el logo de Rivas Auto
 brillando y se retira solo cuando la app arrancó; con `prefers-reduced-motion` o `?intro=0` no
 aparece. El banner grande de la primera pantalla es la sección del salón con una
 sola foto (la nocturna) que entra con un fundido de opacidad (`src/js/hero-banner.js`).
@@ -362,8 +362,8 @@ Vacías, el sitio usa el catálogo estático. Completas, lee el stock publicado 
 clave `anon`: es pública por diseño y la protección son las políticas RLS. La `service_role` nunca
 entra a este bundle.
 
-`VITE_SITE_URL` es el dominio público sin barra final (`https://eskinaautos.com.ar`). Se usa para la
-vista previa de los enlaces (`og:image`, imagen de 1200×630 en `public/img/og-eskina.jpg`) y para
+`VITE_SITE_URL` es el dominio público sin barra final (`https://rivasautos.com.ar`). Se usa para la
+vista previa de los enlaces (`og:image`, imagen de 1200×630 en `public/img/og-rivas.jpg`) y para
 generar `sitemap.xml` en el build. Vacía, la imagen se sirve con ruta relativa y no se genera
 sitemap: nunca se publica un dominio inventado.
 

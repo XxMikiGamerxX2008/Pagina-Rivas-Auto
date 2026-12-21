@@ -16,7 +16,7 @@ import {
 } from "./router.js";
 import { initVehiclePage } from "./vehicle-page.js";
 import { initTilt } from "./tilt.js";
-import { initMap, ESKINA_LOCATION, buildDirectionsLink, buildMapsLink } from "./maps.js";
+import { initMap, RIVAS_LOCATION, buildDirectionsLink, buildMapsLink } from "./maps.js";
 
 import { initIntro } from "./intro.js";
 import { initHeroBanner } from "./hero-banner.js";
@@ -27,9 +27,9 @@ const PLACEHOLDER_COPY = "Esta información está por ser escrita";
 
 const NOSOTROS = {
   title: "Nosotros",
-  eyebrow: "Desde 2004",
+  eyebrow: "Multimarca",
   paragraphs: [
-    "Eskina es una concesionaria familiar de Gualeguaychú con más de 22 años de trayectoria en el rubro del automotor.",
+    "Rivas Auto es una concesionaria multimarca de Gualeguaychú: usados seleccionados, 0KM y consignaciones, con atención directa y honesta.",
     "Cuidamos cada vehículo como si fuera nuestro: revisamos su estado, mantenemos su historial al día y trabajamos con transparencia para que sepas exactamente qué estás comprando.",
     "Nuestro compromiso es con las personas. Te acompañamos antes, durante y después de la compra, con un trato cercano, asesoramiento honesto y la tranquilidad de saber que siempre vas a encontrar a alguien dispuesto a ayudarte.",
   ],
@@ -269,14 +269,14 @@ function boot() {
       if (subpageContent) subpageContent.hidden = !isTextPage;
 
       if (isHome) {
-        doc.title = "Eskina Concesionaria";
+        doc.title = "Rivas Auto Concesionaria";
       } else if (isVehicle) {
         const vehicle = getVehicles().find((item) => item.id === route.params.id);
         vehiclePage.render(vehicle ?? null, getVehicles(), { loading: !dataLoaded });
-        doc.title = vehicle ? `${vehicle.name} — Eskina` : "Vehículo no encontrado — Eskina";
+        doc.title = vehicle ? `${vehicle.name} — Rivas Auto` : "Vehículo no encontrado — Rivas Auto";
       } else if (route.name === "nosotros" || route.name === "legal") {
         renderSubpage({ doc, view: subpageContent, route, onBack: goHome });
-        doc.title = `${route.name === "nosotros" ? "Nosotros" : legalLabel(route.params?.slug)} — Eskina`;
+        doc.title = `${route.name === "nosotros" ? "Nosotros" : legalLabel(route.params?.slug)} — Rivas Auto`;
       } else {
         renderSubpage({
           doc,
@@ -284,7 +284,7 @@ function boot() {
           route: { name: "legal", params: { slug: "" } },
           onBack: goHome,
         });
-        doc.title = "Página no encontrada — Eskina";
+        doc.title = "Página no encontrada — Rivas Auto";
       }
 
       resetScroll();
@@ -320,12 +320,12 @@ function boot() {
   });
 
   const mapLink = doc.getElementById("map-open-link");
-  if (mapLink) mapLink.href = buildMapsLink(ESKINA_LOCATION);
+  if (mapLink) mapLink.href = buildMapsLink(RIVAS_LOCATION);
   const directionsLink = doc.getElementById("map-directions-link");
-  if (directionsLink) directionsLink.href = buildDirectionsLink(ESKINA_LOCATION);
+  if (directionsLink) directionsLink.href = buildDirectionsLink(RIVAS_LOCATION);
 
   // The Maps SDK is a few hundred KB: load it only when the map is near.
-  const startMap = () => initMap({ doc, win, location: ESKINA_LOCATION });
+  const startMap = () => initMap({ doc, win, location: RIVAS_LOCATION });
 
   const mapSection = doc.getElementById("ubicacion");
   if (mapSection && "IntersectionObserver" in win) {
@@ -356,7 +356,7 @@ function boot() {
 
   // Una sola señal manda sobre la barra: mientras el logo grande de la
   // bienvenida está en pantalla, `data-at-intro="true"` mantiene oculta la
-  // marca chica de la barra (el logo grande es el único logo de Eskina) y
+  // marca chica de la barra (el logo grande es el único logo de Rivas Auto) y
   // esconde el float de WhatsApp; cuando la bienvenida sale, la marca aparece
   // deslizándose al costado izquierdo y el float aparece. La posición y la
   // visibilidad son CSS puro (layout.css): acá solo se publica el estado
@@ -427,7 +427,7 @@ function boot() {
     if (navState.route.name === "vehiculo") {
       const current = list.find((item) => item.id === navState.route.params.id);
       vehiclePage.render(current ?? null, list);
-      doc.title = current ? `${current.name} — Eskina` : "Vehículo no encontrado — Eskina";
+      doc.title = current ? `${current.name} — Rivas Auto` : "Vehículo no encontrado — Rivas Auto";
     }
   };
 

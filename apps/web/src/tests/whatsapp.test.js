@@ -64,12 +64,12 @@ describe("consultMessage", () => {
   });
 
   it("usa el catálogo cuando no hay vehículo", () => {
-    expect(consultMessage({ name: "Ana" })).toContain("me interesa el catálogo de Eskina");
+    expect(consultMessage({ name: "Ana" })).toContain("me interesa el catálogo de Rivas Auto");
   });
 
   it("recorta el nombre", () => {
     expect(consultMessage({ name: "  Ana  " })).toBe(
-      "Hola, soy Ana, me interesa el catálogo de Eskina.",
+      "Hola, soy Ana, me interesa el catálogo de Rivas Auto.",
     );
   });
 
