@@ -130,3 +130,10 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   la ventana real de Firefox del usuario (system screenshot), incluida la
   validación del modo claro: nav blanco translúcido, logo negro con degradado
   verde, tarjetas blancas con sombra suave, pastilla de contacto gris.
+- L14 (ronda 11). «quita el fondo blanco del numero de telefono de las
+  tarjetas ... y también quita la textura del nav, dejalo como un color
+  solido correspondiente a si es tema claro u oscuro»: contacto de tarjeta
+  como texto integrado (ícono verde + número, sin caja) y nav sin panal, con
+  color sólido por tema. Verificado vía CLI `gentle-browser` (la herramienta
+  browser de Pi tenía un defecto de serialización de parámetros del lado de
+  este agente, no del sitio).

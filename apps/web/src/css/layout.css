@@ -1346,17 +1346,8 @@ button {
   }
 }
 
-/* Rivas Auto: panal hexagonal de la marca sobre la barra y superficies oscuras. */
-.site-nav {
-  background-image: var(--hex-pattern);
-}
-
-html[data-at-intro="false"] .site-nav {
-  background-image: var(--hex-pattern);
-}
-
 /* Primera vista: el nav flota transparente sobre la foto del salón; al pasar
-   la bienvenida recupera su fondo oscuro con panal. */
+   la bienvenida recupera su color sólido del tema (sin texturas). */
 html[data-at-intro="true"] .site-nav {
   background-color: transparent;
   background-image: none;

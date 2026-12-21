@@ -1913,20 +1913,19 @@ html[data-at-intro="true"] .whatsapp-float {
   font-size: 0.82rem;
 }
 
-/* Pastilla de contacto directo: fondo blanco, icono en círculo verde. */
+/* Contacto directo como texto integrado (sin caja): ícono verde + número. */
 .vehicle-card__contact {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  background: #ffffff;
-  color: #111111;
-  border-radius: 0;
-  padding: 0.38rem 0.8rem 0.38rem 0.45rem;
+  background: transparent;
+  color: var(--text-main);
+  padding: 0.3rem 0 0.1rem;
   width: fit-content;
   max-width: 100%;
   box-sizing: border-box;
-  font-weight: 800;
-  font-size: 0.72rem;
+  font-weight: 700;
+  font-size: 0.78rem;
   letter-spacing: 0;
   white-space: nowrap;
 }
@@ -2065,11 +2064,6 @@ html[data-at-intro="true"] .whatsapp-float {
   background: #ffffff;
   border-color: #e2e8f0;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.05);
-}
-
-[data-mode="light"] .vehicle-card__contact {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
 }
 
 /* Hover de redes: blanco en oscuro, negro en claro (nunca blanco sobre blanco). */
