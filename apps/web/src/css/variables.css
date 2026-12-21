@@ -21,6 +21,11 @@
 /* Woven carbon fiber weave, black on black. Pure CSS/SVG: no binary asset,
    tiles at any size, and works over both mode palettes. */
 :root {
+  /* Color de la palabra AUTO del logo y origen del degradado de RIVAS.
+     Por defecto (fondo oscuro) es blanco; el modo claro lo vuelve negro,
+     y el footer —siempre negro— lo fuerza a blanco de nuevo. */
+  --logo-auto-color: #ffffff;
+  --logo-rivas-from: #ffffff;
   --carbon-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%230a0b0a'/%3E%3Crect x='0' y='0' width='6' height='6' fill='%23141815'/%3E%3Crect x='6' y='6' width='6' height='6' fill='%23141815'/%3E%3Crect x='1' y='1' width='4' height='4' fill='%231d221e'/%3E%3Crect x='7' y='7' width='4' height='4' fill='%231d221e'/%3E%3C/svg%3E");
   --hex-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20.8'%3E%3Cg fill='none' stroke='%23383d39' stroke-opacity='0.5' stroke-width='2'%3E%3Cpath d='M9 0l9 5.2v10.4L9 20.8 0 15.6V5.2z'/%3E%3Cpath d='M27 10.4l9 5.2v10.4l-9 5.2-9-5.2V15.6z'/%3E%3C/g%3E%3C/svg%3E");
   --carbon-glow: radial-gradient(
@@ -71,6 +76,8 @@
 }
 
 [data-mode="light"] {
+  --logo-auto-color: #121212;
+  --logo-rivas-from: #121212;
   /* Modo claro Rivas Auto: blanco puro, texto negro carbono, acentos verdes
      con el verde WCAG (#1e8e1c) para texto/bordes sobre blanco. */
   --bg-primary: #ffffff;

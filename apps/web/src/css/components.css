@@ -1985,7 +1985,7 @@ html[data-at-intro="true"] .whatsapp-float {
 }
 
 .brand-logo__auto {
-  color: #ffffff;
+  color: var(--logo-auto-color);
 }
 
 /* Tamaños por ubicación */
@@ -2045,17 +2045,10 @@ html[data-at-intro="true"] .whatsapp-float {
   color: #ffffff;
 }
 
-/* Modo claro: el logo se adapta a la superficie blanca (negro carbono + verde). */
-[data-mode="light"] .brand-logo__auto {
-  color: #121212;
-}
-
-[data-mode="light"] .brand-logo__rivas {
-  background: linear-gradient(180deg, #121212 0%, #29c425 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+/* El footer es ancla negra en ambos temas: su logo siempre en blanco. */
+.site-footer {
+  --logo-auto-color: #ffffff;
+  --logo-rivas-from: #ffffff;
 }
 
 /* Tarjetas en modo claro: blanco, borde neutro y sombra suave; pastillas

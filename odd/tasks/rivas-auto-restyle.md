@@ -137,3 +137,8 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   color sólido por tema. Verificado vía CLI `gentle-browser` (la herramienta
   browser de Pi tenía un defecto de serialización de parámetros del lado de
   este agente, no del sitio).
+- L15 (ronda 12, logo adaptativo por superficie). El color de «AUTO» y el
+  origen del degradado de «RIVAS» pasan a tokens (`--logo-auto-color`,
+  `--logo-rivas-from`): blancos en oscuro, negros en claro, y **re-forzados a
+  blanco dentro del footer** porque el footer es ancla negra en ambos temas
+  (el override claro anterior los volvía negros sobre el footer negro).
