@@ -93,3 +93,8 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   se implementó: la barra fija ya colapsa en mobile con todos los destinos
   visibles y táctiles (decisión de producto original: «Sin burger ni panel
   lateral»). Si Rivas pide hamburguesa explícitamente, se abre una tarea.
+- L8 (ronda 5, prompt de ajustes finales). Gradiente de «RIVAS» invertido a
+  verde oscuro → verde neón (`#1E4620 → #29C425`); franja de ubicación de las
+  tarjetas eliminada por completo; sección Hablemos con hipervínculos a
+  Instagram (`@rivas_auto`) y Facebook (`facebook.com/rivasauto`) con íconos
+  vectoriales verdes y hover blanco.

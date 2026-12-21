@@ -147,11 +147,7 @@ function createVehicleCard(doc, vehicle) {
   contact.className = "vehicle-card__contact";
   contact.textContent = "+54 9 3446 36-8052";
 
-  const place = doc.createElement("span");
-  place.className = "vehicle-card__place";
-  place.textContent = "Primera Junta 1022 · Gualeguaychú · Entre Ríos";
-
-  link.append(media, body, contact, place);
+  link.append(media, body, contact);
   card.append(link);
   return card;
 }

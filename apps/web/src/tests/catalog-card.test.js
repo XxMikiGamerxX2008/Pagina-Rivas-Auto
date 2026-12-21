@@ -222,13 +222,12 @@ describe("price badge on the card (maqueta Rivas)", () => {
     expect(brand.textContent).toBe("Ford");
   });
 
-  it("adds the contact pill and the green location bar", () => {
+  it("adds the contact pill and drops the location bar", () => {
     const { cards } = renderCards();
     for (const card of cards) {
       const [contact] = byClass(card, "vehicle-card__contact");
-      const [place] = byClass(card, "vehicle-card__place");
       expect(contact.textContent).toBe("+54 9 3446 36-8052");
-      expect(place.textContent).toContain("Primera Junta 1022");
+      expect(byClass(card, "vehicle-card__place")).toEqual([]);
     }
   });
 
