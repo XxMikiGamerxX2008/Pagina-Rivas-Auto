@@ -71,12 +71,14 @@
 }
 
 [data-mode="light"] {
-  --bg-primary: #f6f4ef;
-  --bg-secondary: #ffffff;
-  --text-main: #171717;
-  --text-muted: #5d5d5d;
-  --border-color: #d9d5cb;
-  --accent-ink: color-mix(in oklab, var(--accent-primary) 80%, #000000 20%);
+  /* Modo claro Rivas Auto: blanco puro, texto negro carbono, acentos verdes
+     con el verde WCAG (#1e8e1c) para texto/bordes sobre blanco. */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --text-main: #121212;
+  --text-muted: #4a5568;
+  --border-color: #e2e8f0;
+  --accent-ink: #1e8e1c;
   --accent-soft: color-mix(in oklab, var(--accent-primary) 10%, #ffffff 90%);
   --surface: var(--bg-secondary);
   --surface-inset: var(--bg-primary);
@@ -84,11 +86,19 @@
   --text-inverse: #ffffff;
   --danger: #b0061d;
   --shadow-lift: none;
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 0.05);
   --wa-bg: #25d366;
   --wa-fg: #05230f;
   --wa-ring: #1da851;
   --wa-shadow: 0 12px 26px -16px rgb(0 0 0 / 0.45);
   --nav-hover: var(--accent-ink);
+
+  /* Navbar legible en claro: fondo blanco translúcido, texto negro. */
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --header-fg: #121212;
+  --header-muted: #4a5568;
+  --header-line: #e2e8f0;
+  --header-hover: rgb(30 142 28 / 0.14);
   color-scheme: light;
 }
 

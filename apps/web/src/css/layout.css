@@ -1168,11 +1168,11 @@ button {
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .nosotros .section__eyebrow {
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .nosotros__text {
@@ -1363,4 +1363,13 @@ html[data-at-intro="true"] .site-nav {
   border-color: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+/* Modo claro + nav flotando sobre la foto: respaldo blanco para que los
+   enlaces negros y el logo sigan legibles. */
+html[data-mode="light"][data-at-intro="true"] .site-nav {
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-color: var(--header-line);
 }

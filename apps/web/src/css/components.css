@@ -1898,19 +1898,19 @@ html[data-at-intro="true"] .whatsapp-float {
   color: var(--accent-primary);
 }
 
-/* Mini-datos como pastilla blanca de especificaciones: esquinas rectas,
-   coherentes con el sistema cuadrado del sitio. */
+/* Mini-datos como texto directo sobre la tarjeta (sin cajitas): separadores
+   sutiles ya vienen de la base (.mini-specs li + li::before). */
 .vehicle-card .mini-specs {
-  background: #ffffff;
-  color: #111111;
+  background: transparent;
   border-radius: 0;
-  padding: 0.4rem 0.9rem;
-  width: fit-content;
+  padding: 0.15rem 0;
   margin-block: 0.55rem;
 }
 
 .vehicle-card .mini-specs li {
-  color: inherit;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.82rem;
 }
 
 /* Pastilla de contacto directo: fondo blanco, icono en círculo verde. */
@@ -2044,4 +2044,36 @@ html[data-at-intro="true"] .whatsapp-float {
 .social-link:hover,
 .social-link:focus-visible {
   color: #ffffff;
+}
+
+/* Modo claro: el logo se adapta a la superficie blanca (negro carbono + verde). */
+[data-mode="light"] .brand-logo__auto {
+  color: #121212;
+}
+
+[data-mode="light"] .brand-logo__rivas {
+  background: linear-gradient(180deg, #121212 0%, #29c425 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Tarjetas en modo claro: blanco, borde neutro y sombra suave; pastillas
+   secundarias en gris claro con texto negro. */
+[data-mode="light"] .vehicle-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.05);
+}
+
+[data-mode="light"] .vehicle-card__contact {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+/* Hover de redes: blanco en oscuro, negro en claro (nunca blanco sobre blanco). */
+[data-mode="light"] .social-link:hover,
+[data-mode="light"] .social-link:focus-visible {
+  color: #121212;
 }

@@ -123,3 +123,10 @@ Rivas Auto, para mostrarla a la concesionaria. Repo nuevo:
   de copy se eliminan junto con `hero-banner.js` y su llamada. El observer de
   `main.js` ahora observa `.intro__title` (marca visible en el nav, float de
   WhatsApp recién al salir de la primera vista).
+- L13 (ronda 10, título y specs + modo claro). Título del hero en exactamente
+  2 renglones («Encontrá tu próximo vehículo» / «en Rivas Auto») con `<br>`;
+  specs de las tarjetas como texto directo sin pastilla blanca (color del
+  tema, separadores «·» de la base); verificación visual hecha por captura de
+  la ventana real de Firefox del usuario (system screenshot), incluida la
+  validación del modo claro: nav blanco translúcido, logo negro con degradado
+  verde, tarjetas blancas con sombra suave, pastilla de contacto gris.
